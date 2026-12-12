@@ -86,6 +86,34 @@ export function LandingExperience() {
           "-=0.45"
         );
 
+      // Metric numerals count up when the equation chapter enters
+      gsap.utils.toArray<HTMLElement>("[data-metric-value]").forEach((el) => {
+        const match = (el.getAttribute("data-metric-value") ?? "").match(
+          /^(\d+)(.*)$/
+        );
+        if (!match) return;
+        const end = parseInt(match[1], 10);
+        const suffix = match[2] ?? "";
+        const obj = { v: 0 };
+        gsap.fromTo(
+          obj,
+          { v: 0 },
+          {
+            v: end,
+            duration: 1.5,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 90%",
+              once: true,
+            },
+            onUpdate: () => {
+              el.textContent = `${Math.round(obj.v)}${suffix}`;
+            },
+          }
+        );
+      });
+
       // Chapter reveals on scroll
       gsap.utils.toArray<HTMLElement>("[data-chapter-reveal]").forEach((el) => {
         gsap.from(el, {
@@ -140,13 +168,24 @@ export function LandingExperience() {
     };
   }, []);
 
+  const disciplines = [
+    "Computational Physics",
+    "Physics-Informed ML",
+    "Quantum Machine Learning",
+    "Robotics & Embedded Systems",
+    "CFD & Flow Fields",
+    "Open-Source AI",
+    "Graph Algorithms",
+    "Field Prototyping",
+  ];
+
   const directoryPortals = [
     {
       index: "01",
       label: "WORK ARCHIVE",
-      title: "All six systems & field deployments",
+      title: "All eight systems & field deployments",
       description:
-        "KrishiMitra, PINN arterial stenosis, GenZ Translator, Divya Dristi, ML Route Optimizer, and EcoClean.",
+        "KrishiMitra, PINN arterial stenosis, GenZ Translator, Divya Dristi, ML Route Optimizer, EcoClean, Qwen-in-C, and PhysLab.",
       href: "/work",
     },
     {
@@ -176,6 +215,16 @@ export function LandingExperience() {
         onModeChange={handleModeChange}
       />
 
+      {/* Cinematic dressing over the canvas, under the editorial DOM */}
+      <div
+        aria-hidden="true"
+        className="home-grain pointer-events-none fixed inset-0 z-[1] opacity-[0.05] mix-blend-multiply print:hidden"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(23,26,24,0.10)_100%)] print:hidden"
+      />
+
       {/* Foreground Editorial DOM Chapters */}
       <div className="relative z-10">
         {/* CHAPTER 01: HERO — WARM PAPER & OPEN 3D FIELD */}
@@ -192,22 +241,25 @@ export function LandingExperience() {
             <span className="hidden sm:inline">
               {siteConfig.hero.instrumentMeta}
             </span>
-            <span>+ 18.59°N</span>
+            <span>+ 20.27°N</span>
           </div>
 
-          <div className="mx-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-16">
-            <div className="lg:col-span-7">
-              <p
-                data-hero-fade
-                className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#777A73]"
-              >
+          <div className="mx-auto w-full max-w-[1360px] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+            <div data-hero-fade className="flex items-center gap-3 sm:gap-4">
+              <span className="h-px w-6 shrink-0 bg-[#3155D9] sm:w-10" aria-hidden="true" />
+              <p className="whitespace-nowrap font-mono text-[10px] font-medium tracking-[0.14em] text-[#5B5E58] sm:text-[11px] sm:tracking-[0.16em]">
                 {siteConfig.hero.eyebrow}
               </p>
+              <span className="hidden h-px flex-1 bg-[#171A18]/15 sm:block" aria-hidden="true" />
+              <span className="hidden shrink-0 font-mono text-[10px] tracking-[0.14em] text-[#5B5E58] sm:inline">
+                {siteConfig.name.toUpperCase()}
+              </span>
+            </div>
 
-              <h1
-                id="hero-heading"
-                className="mt-6 font-display text-[clamp(2.9rem,6vw,5.4rem)] leading-[0.98] tracking-[-0.025em] text-[#171A18]"
-              >
+            <h1
+              id="hero-heading"
+              className="mt-8 font-display text-[clamp(2.75rem,6.4vw,6.9rem)] leading-[0.96] tracking-[-0.025em] text-[#171A18] lg:mt-10"
+            >
                 <span className="block overflow-hidden pb-1.5">
                   <span data-hero-line className="block">
                     {siteConfig.hero.headlineLine1}
@@ -220,57 +272,62 @@ export function LandingExperience() {
                 </span>
               </h1>
 
-              <div
-                data-hero-fade
-                className="mt-8 max-w-[44ch] border-l-2 border-[#3155D9] bg-[#F2F1EB]/88 p-4 backdrop-blur-[3px] sm:p-5"
-              >
-                <p className="text-[16px] leading-[1.7] text-[#171A18]/90 sm:text-[17px]">
-                  {siteConfig.hero.supporting}
+            <div className="mt-10 grid grid-cols-1 gap-10 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-12">
+              <div className="lg:col-span-6">
+                <div
+                  data-hero-fade
+                  className="max-w-[52ch] border border-[#171A18]/12 border-l-2 border-l-[#3155D9] bg-[#F2F1EB]/85 p-5 shadow-[0_24px_60px_-24px_rgba(23,26,24,0.35)] backdrop-blur-md sm:p-6"
+                >
+                  <p className="text-[16px] leading-[1.7] text-[#171A18]/90 sm:text-[17px]">
+                    {siteConfig.hero.supporting}
+                  </p>
+                </div>
+
+                <div
+                  data-hero-fade
+                  className="mt-9 flex flex-wrap items-center gap-5 sm:gap-7"
+                >
+                  <Link
+                    ref={magneticRef}
+                    href={siteConfig.hero.primaryCta.href}
+                    data-cursor="WORK"
+                    className="group inline-flex items-center gap-2.5 bg-[#171A18] px-7 py-4 text-[14px] font-medium text-[#F2F1EB] shadow-[0_18px_40px_-16px_rgba(23,26,24,0.55)] transition-colors hover:bg-[#3155D9]"
+                  >
+                    <span>{siteConfig.hero.primaryCta.label}</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+
+                  <Link
+                    href={siteConfig.hero.secondaryCta.href}
+                    data-cursor="CONTACT"
+                    className="editorial-link py-2 text-[14px] font-medium text-[#171A18] transition-colors hover:text-[#3155D9]"
+                  >
+                    {siteConfig.hero.secondaryCta.label}
+                  </Link>
+                </div>
+
+                <p
+                  data-hero-fade
+                  className="mt-9 border-t border-[#171A18]/12 pt-4 font-mono text-[10px] font-medium leading-relaxed tracking-[0.12em] text-[#5B5E58]"
+                >
+                  PEER-REVIEWED NSRI RESEARCH · IIT MADRAS · 15K+ OPEN-SOURCE
+                  DOWNLOADS
                 </p>
               </div>
 
-              <div
-                data-hero-fade
-                className="mt-9 flex flex-wrap items-center gap-5 sm:gap-7"
-              >
-                <Link
-                  ref={magneticRef}
-                  href={siteConfig.hero.primaryCta.href}
-                  data-cursor="WORK"
-                  className="inline-flex items-center gap-2.5 bg-[#171A18] px-6 py-3.5 text-[14px] font-medium text-[#F2F1EB] transition-colors hover:bg-[#3155D9]"
-                >
-                  <span>{siteConfig.hero.primaryCta.label}</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-
-                <Link
-                  href={siteConfig.hero.secondaryCta.href}
-                  data-cursor="CONTACT"
-                  className="editorial-link py-2 text-[14px] font-medium text-[#171A18] transition-colors hover:text-[#3155D9]"
-                >
-                  {siteConfig.hero.secondaryCta.label}
-                </Link>
-              </div>
-            </div>
-
-            {/* Open negative space on right for the Three.js parametric flow field */}
-            <div
-              data-hero-fade
-              className="hidden items-end justify-end lg:col-span-5 lg:flex"
-            >
-              <div className="border border-hairline bg-[#F2F1EB]/80 px-4 py-3 backdrop-blur-xs">
-                <div className="font-mono text-[10px] tracking-[0.1em] text-[#777A73]">
-                  INTERACTIVE FIELD INSTRUMENT
-                </div>
-                <div className="mt-1 font-mono text-[11px] text-[#171A18]">
-                  Move pointer to deflect streamlines · Scroll to enter channel
-                </div>
-              </div>
+              {/* Open negative space on right for the Three.js parametric flow field */}
+              <div className="hidden lg:col-span-6 lg:block" aria-hidden="true" />
             </div>
           </div>
 
-          <div className="mx-auto flex w-full max-w-[1360px] items-center justify-between px-5 pb-16 font-mono text-[10px] tracking-[0.1em] text-[#777A73] sm:px-8 lg:px-12 lg:pb-6">
-            <span className="inline-flex items-center gap-2">
+          <div className="mx-auto flex w-full max-w-[1360px] items-end justify-between px-5 pb-10 font-mono text-[10px] tracking-[0.1em] text-[#777A73] sm:px-8 lg:px-12 lg:pb-8">
+            <span className="inline-flex items-center gap-3">
+              <span className="relative flex h-8 w-px overflow-hidden bg-[#171A18]/15" aria-hidden="true">
+                <span className="home-scroll-cue absolute inset-0 bg-[#3155D9]" />
+              </span>
               <ArrowDown className="h-3 w-3 text-[#3155D9]" aria-hidden="true" />
               <span>SCROLL TO TRAVERSE FIELD</span>
             </span>
@@ -278,12 +335,59 @@ export function LandingExperience() {
           </div>
         </section>
 
+        {/* Disciplines marquee — editorial ticker between hero and metrics */}
+        <div
+          className="home-marquee relative overflow-hidden border-b border-hairline bg-[#F2F1EB]/72 py-4 backdrop-blur-[2px]"
+          aria-label={`Disciplines: ${disciplines.join(", ")}`}
+        >
+          <div className="home-marquee-track">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                aria-hidden={copy === 1}
+                className="flex shrink-0 items-baseline"
+              >
+                {disciplines.map((d, i) => (
+                  <span key={`${copy}-${d}`} className="flex items-baseline">
+                    <span
+                      className={
+                        i % 2 === 0
+                          ? "font-display text-[22px] italic leading-none text-[#171A18]"
+                          : "font-mono text-[11px] uppercase tracking-[0.18em] text-[#5B5E58]"
+                      }
+                    >
+                      {d}
+                    </span>
+                    <span className="mx-6 font-mono text-[12px] text-[#D96C4C]" aria-hidden="true">
+                      ·
+                    </span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* CHAPTER 02: THE EQUATION & FIELD-REPORTED FIGURES (DARK INSTRUMENT) */}
         <section
           aria-labelledby="chapter-equation-heading"
-          className="border-b border-[#F2F1EB]/12 bg-[#111918]/78 py-20 text-[#F2F1EB] backdrop-blur-[1px] sm:py-28 lg:py-32"
+          className="relative overflow-hidden border-b border-[#F2F1EB]/12 bg-[#111918]/94 py-20 text-[#F2F1EB] backdrop-blur-sm sm:py-28 lg:py-32"
         >
-          <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+          <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+            {/* Governing equation, centred above the chapter heading */}
+            <div
+              data-chapter-reveal
+              className="mb-12 flex items-center justify-center gap-4 sm:gap-6"
+              aria-hidden="true"
+            >
+              <span className="h-px w-10 bg-[#4B72FF]/40 sm:w-24" />
+              <p className="whitespace-nowrap font-display text-[clamp(1.3rem,2.8vw,2.1rem)] italic leading-none text-[#F2F1EB]/90">
+                ∂u/∂t + (u·∇)u ={" "}
+                <span className="text-[#7D9BFF]">−∇p</span> +{" "}
+                <span className="text-[#E08A6D]">ν∇²u</span>
+              </p>
+              <span className="h-px w-10 bg-[#4B72FF]/40 sm:w-24" />
+            </div>
             <div
               data-chapter-reveal
               className="grid grid-cols-1 gap-8 border-b border-[#F2F1EB]/14 pb-12 lg:grid-cols-12 lg:items-end"
@@ -294,10 +398,10 @@ export function LandingExperience() {
                 </p>
                 <h2
                   id="chapter-equation-heading"
-                  className="mt-3 font-display text-[clamp(2.2rem,4.2vw,3.6rem)] leading-[1.06] tracking-[-0.02em] text-[#F2F1EB]"
+                  className="mt-3 font-display text-[clamp(2.4rem,4.6vw,4.1rem)] leading-[1.04] tracking-[-0.02em] text-[#F2F1EB]"
                 >
                   Ideas tested against{" "}
-                  <span className="italic text-[#4B72FF]">
+                  <span className="italic text-[#7D9BFF]">
                     physical constraints.
                   </span>
                 </h2>
@@ -331,7 +435,10 @@ export function LandingExperience() {
                     idx < siteConfig.metrics.length - 1 ? "lg:pr-7" : ""
                   } ${idx % 2 === 1 ? "pl-4 sm:pl-0" : "pr-4 sm:pr-0"}`}
                 >
-                  <div className="font-display text-[42px] leading-none tabular-nums tracking-[-0.02em] text-[#F2F1EB] sm:text-[48px]">
+                  <div
+                    data-metric-value={metric.value}
+                    className="font-display text-[clamp(2.8rem,4vw,4.4rem)] leading-none tabular-nums tracking-[-0.02em] text-[#F2F1EB]"
+                  >
                     {metric.value}
                   </div>
                   <div className="mt-2.5 text-[14px] font-medium text-[#F2F1EB]">
@@ -349,7 +456,7 @@ export function LandingExperience() {
         {/* CHAPTER 03: SELECTED SYSTEMS LEDGER + LIVE 3D SIGNATURE */}
         <section
           aria-labelledby="home-index-heading"
-          className="border-b border-hairline bg-[#F2F1EB]/64 py-20 backdrop-blur-[1px] sm:py-24 lg:py-28"
+          className="border-b border-hairline bg-[#F2F1EB]/64 py-20 backdrop-blur-[1px] sm:py-24 lg:py-24"
         >
           <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
             <div
@@ -364,7 +471,7 @@ export function LandingExperience() {
                   id="home-index-heading"
                   className="mt-2.5 font-display text-[clamp(2.1rem,3.8vw,3.3rem)] leading-[1.06] tracking-[-0.02em] text-[#171A18]"
                 >
-                  Three flagship works, six in total.
+                  Three flagship works, eight in total.
                 </h2>
               </div>
 
@@ -373,7 +480,7 @@ export function LandingExperience() {
                 data-cursor="VIEW ALL"
                 className="editorial-link font-mono text-[12px] tracking-[0.08em] text-[#171A18] transition-colors hover:text-[#3155D9]"
               >
-                <span>VIEW ALL 6 WORKS</span>
+                <span>VIEW ALL 8 WORKS</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -393,7 +500,7 @@ export function LandingExperience() {
                       data-cursor="OPEN"
                       onMouseEnter={() => handleProjectSelect(idx)}
                       onFocus={() => handleProjectSelect(idx)}
-                      className="group grid grid-cols-12 items-baseline gap-3 py-6 transition-colors"
+                      className="group grid grid-cols-12 items-baseline gap-3 px-2 py-7 transition-colors hover:bg-[#EAE8E0]/70 sm:px-3"
                     >
                       <span
                         className={`col-span-2 font-mono text-[12px] sm:col-span-1 ${
@@ -403,9 +510,9 @@ export function LandingExperience() {
                         {project.index}
                       </span>
 
-                      <div className="col-span-8 sm:col-span-9">
+                      <div className="col-span-8 transition-transform duration-300 group-hover:translate-x-2 sm:col-span-9">
                         <h3
-                          className={`font-display text-[28px] leading-[1.1] transition-colors sm:text-[34px] ${
+                          className={`font-display text-[clamp(1.75rem,2.6vw,2.6rem)] leading-[1.08] transition-colors ${
                             isSelected
                               ? "text-[#3155D9]"
                               : "text-[#171A18] group-hover:text-[#3155D9]"
@@ -428,13 +535,37 @@ export function LandingExperience() {
 
               {/* Synchronized Reading Plate */}
               <div data-chapter-reveal className="lg:col-span-5">
-                <div className="flex h-full flex-col justify-between border border-hairline bg-[#EAE8E0]/90 p-6 backdrop-blur-xs sm:p-8">
+                <div className="flex h-full flex-col justify-between border border-hairline bg-[#EAE8E0]/90 p-6 shadow-[0_24px_60px_-28px_rgba(23,26,24,0.35)] backdrop-blur-md sm:p-8">
                   <div>
                     <div className="flex items-center justify-between border-b border-hairline pb-3 font-mono text-[10px] tracking-[0.1em] text-[#777A73]">
                       <span>PLATE {activeProject.index}</span>
-                      <span>{activeProject.role.toUpperCase()}</span>
+                      <span className="text-right">{activeProject.role.toUpperCase()}</span>
                     </div>
 
+                    <div className="mt-4 flex items-center gap-1.5" role="group" aria-label="Preview a flagship project">
+                      {primaryProjects.map((p, idx) => (
+                        <button
+                          key={p.slug}
+                          type="button"
+                          aria-pressed={idx === activeProjectIndex}
+                          aria-label={`Preview ${p.title}`}
+                          onClick={() => handleProjectSelect(idx)}
+                          onMouseEnter={() => handleProjectSelect(idx)}
+                          className={`border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                            idx === activeProjectIndex
+                              ? "border-[#171A18] bg-[#171A18] text-[#F2F1EB]"
+                              : "border-[#171A18]/20 text-[#5B5E58] hover:border-[#3155D9] hover:text-[#3155D9]"
+                          }`}
+                        >
+                          {p.index}
+                        </button>
+                      ))}
+                      <span className="ml-2 font-mono text-[10px] tracking-[0.1em] text-[#777A73]">
+                        SELECT PLATE
+                      </span>
+                    </div>
+
+                    <div key={activeProject.slug} className="home-plate-in">
                     <p className="mt-5 font-display text-[24px] italic leading-[1.28] text-[#171A18]">
                       “{activeProject.headline}”
                     </p>
@@ -457,6 +588,7 @@ export function LandingExperience() {
                         </li>
                       ))}
                     </ul>
+                    </div>
                   </div>
 
                   <div className="mt-7 flex items-center justify-between border-t border-hairline pt-4">
@@ -480,42 +612,67 @@ export function LandingExperience() {
           </div>
         </section>
 
-        {/* CHAPTER 04: DEDICATED PAGE PORTALS */}
+        {/* CHAPTER 04: DEDICATED PAGE PORTALS — GRAND FINALE */}
         <section
-          aria-label="Explore portfolio sections"
-          className="bg-[#F2F1EB]/88 py-16 backdrop-blur-[1px] sm:py-20"
+          id="home-portals"
+          aria-labelledby="home-portals-heading"
+          className="bg-[#F2F1EB]/88 py-20 backdrop-blur-[1px] sm:py-24 lg:py-28"
         >
           <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
             <div
               data-chapter-reveal
-              className="grid grid-cols-1 divide-y divide-[#171A18]/12 border border-hairline bg-[#EAE8E0]/60 lg:grid-cols-3 lg:divide-x lg:divide-y-0"
+              className="mb-12 grid grid-cols-1 gap-6 pb-10 lg:mb-14 lg:grid-cols-12 lg:items-end"
+            >
+              <div className="lg:col-span-8">
+                <p className="font-mono text-[11px] tracking-[0.14em] text-[#D96C4C]">
+                  04 / ENTER THE FIELD
+                </p>
+                <h2
+                  id="home-portals-heading"
+                  className="mt-3 font-display text-[clamp(2.4rem,4.8vw,4.2rem)] leading-[1.04] tracking-[-0.02em] text-[#171A18]"
+                >
+                  Begin where the{" "}
+                  <span className="italic text-[#3155D9]">curiosity pulls.</span>
+                </h2>
+              </div>
+              <div className="lg:col-span-4">
+                <p className="max-w-[38ch] text-[15px] leading-[1.7] text-[#5B5E58]">
+                  Every route below leads deeper into the same question — how
+                  an idea survives contact with the real world.
+                </p>
+              </div>
+            </div>
+
+            <div
+              data-chapter-reveal
+              className="grid grid-cols-1 divide-y divide-[#171A18]/12 border border-hairline bg-[#EAE8E0]/60 shadow-[0_24px_60px_-28px_rgba(23,26,24,0.3)] lg:grid-cols-3 lg:divide-x lg:divide-y-0"
             >
               {directoryPortals.map((portal) => (
                 <Link
                   key={portal.href}
                   href={portal.href}
                   data-cursor="OPEN"
-                  className="group flex flex-col justify-between p-6 transition-colors hover:bg-[#EAE8E0] sm:p-8"
+                  className="group flex flex-col justify-between p-7 transition-colors duration-300 hover:bg-[#171A18] sm:p-9"
                 >
                   <div>
-                    <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.12em] text-[#777A73]">
+                    <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.12em] text-[#777A73] transition-colors duration-300 group-hover:text-[#F2F1EB]/55">
                       <span>
                         {portal.index} / {portal.label}
                       </span>
                       <ArrowUpRight
-                        className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#3155D9]"
+                        className="h-4 w-4 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#7D9BFF]"
                         aria-hidden="true"
                       />
                     </div>
-                    <h3 className="mt-4 font-display text-[26px] leading-[1.14] text-[#171A18] transition-colors group-hover:text-[#3155D9]">
+                    <h3 className="mt-5 font-display text-[30px] leading-[1.12] text-[#171A18] transition-colors duration-300 group-hover:text-[#F2F1EB]">
                       {portal.title}
                     </h3>
-                    <p className="mt-2.5 text-[14px] leading-[1.65] text-[#5B5E58]">
+                    <p className="mt-3 text-[14px] leading-[1.65] text-[#5B5E58] transition-colors duration-300 group-hover:text-[#F2F1EB]/70">
                       {portal.description}
                     </p>
                   </div>
 
-                  <span className="mt-6 font-mono text-[11px] tracking-[0.08em] text-[#3155D9]">
+                  <span className="mt-8 font-mono text-[11px] tracking-[0.08em] text-[#3155D9] transition-colors duration-300 group-hover:text-[#E08A6D]">
                     ENTER SECTION →
                   </span>
                 </Link>

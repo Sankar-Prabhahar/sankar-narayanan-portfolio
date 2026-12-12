@@ -10,8 +10,14 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="bg-[#F2F1EB] py-20 sm:py-28" aria-labelledby="not-found-heading">
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+    <section className="relative overflow-hidden bg-[#F2F1EB] py-24 sm:py-32" aria-labelledby="not-found-heading">
+      <span
+        aria-hidden="true"
+        className="ghost-outline pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none font-display text-[24vw] italic leading-none"
+      >
+        404
+      </span>
+      <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <p className="font-mono text-[11px] tracking-[0.14em] text-[#D96C4C]">
           404 / OUT OF BOUNDS
         </p>

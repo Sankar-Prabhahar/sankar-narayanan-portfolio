@@ -27,14 +27,14 @@ function KrishiMitraDiagram() {
     {
       step: "03",
       title: "AI Assistance",
-      detail: "Crop & context inference layer",
-      note: "Translates queries into structured, actionable farm guidance.",
+      detail: "OpenCV · YOLOv8 crop/soil sensing",
+      note: "Rover vision and sensing become structured, actionable farm guidance.",
     },
     {
       step: "04",
       title: "Field Action",
-      detail: "Localized guidance across 7 farms",
-      note: "Tested directly with more than 50 farmers in association with ThinkNest.",
+      detail: "Localized guidance across 10+ farms",
+      note: "Deployed directly with more than 50 farmers — ThinkNest, co-founded.",
     },
   ];
 
@@ -45,7 +45,7 @@ function KrishiMitraDiagram() {
           SYSTEM ARCHITECTURE · KRISHIMITRA
         </span>
         <span className="font-mono text-[10px] text-[#3155D9]">
-          7 FARMS · 50+ FARMERS
+          10+ FARMS · 50+ FARMERS
         </span>
       </div>
       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -215,7 +215,7 @@ function GenZTranslatorWorkbench() {
     <div className="border border-[#171A18]/20 bg-[#F2F1EB]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-[#EAE8E0]/80 px-4 py-2.5">
         <span className="font-mono text-[10px] tracking-[0.1em] text-[#171A18]">
-          GENZ TRANSLATOR · 30M PARAM RESEARCH TOOL
+          GENZ TRANSLATOR · 29.7M PARAM RESEARCH TOOL
         </span>
         <span className="font-mono text-[10px] text-[#D96C4C]">
           11K+ HF DOWNLOADS
@@ -486,7 +486,7 @@ function EcoCleanLoop({ compact = false }: { compact?: boolean }) {
             Verified Cleanup
           </div>
           <p className="mt-1 text-[12px] text-[#5B5E58]">
-            Students log campus cleanliness tasks.
+            250+ students log campus cleanliness tasks.
           </p>
         </div>
         <div className="border border-[#171A18]/12 bg-[#F2F1EB] p-3">
@@ -504,10 +504,162 @@ function EcoCleanLoop({ compact = false }: { compact?: boolean }) {
             56% Trash Reduction
           </div>
           <p className="mt-1 text-[12px] text-[#5B5E58]">
-            Reported over the six-month school trial.
+            Reported over the six-month trial.
           </p>
         </div>
       </div>
+    </div>
+  );
+}
+
+function QwenInCDiagram({ compact = false }: { compact?: boolean }) {
+  const [activeStep, setActiveStep] = useState(0);
+  const stages = [
+    {
+      step: "01",
+      title: "GGUF Load",
+      detail: "Weights & architecture metadata",
+      note: "Loads GGUF models and detects architecture metadata before execution.",
+    },
+    {
+      step: "02",
+      title: "Attention",
+      detail: "GQA + KV cache",
+      note: "Grouped-query attention reuses KV state across generated tokens.",
+    },
+    {
+      step: "03",
+      title: "Kernels",
+      detail: "Q6_K · AVX2 paths",
+      note: "Quantized matrix–vector kernels on AVX2 paths keep the hot loop tight.",
+    },
+    {
+      step: "04",
+      title: "MoE Routing",
+      detail: "Top-k expert selection",
+      note: "Top-k Mixture-of-Experts routing selects expert weights per token.",
+    },
+  ];
+
+  return (
+    <div className="border border-[#171A18]/18 bg-[#111918] p-5 text-[#F2F1EB] sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F2F1EB]/12 pb-3">
+        <span className="font-mono text-[10px] tracking-[0.1em] text-[#F2F1EB]/65">
+          INFERENCE PATH · QWEN-IN-C
+        </span>
+        <span className="font-mono text-[10px] text-[#D96C4C]">
+          C · GGUF · AVX2
+        </span>
+      </div>
+      <div
+        className={`mt-5 grid grid-cols-1 gap-3 ${
+          compact ? "" : "sm:grid-cols-2 lg:grid-cols-4"
+        }`}
+      >
+        {stages.map((s, idx) => {
+          const isSelected = activeStep === idx;
+          return (
+            <button
+              key={s.step}
+              type="button"
+              onClick={() => setActiveStep(idx)}
+              onMouseEnter={() => setActiveStep(idx)}
+              aria-pressed={isSelected}
+              className={`border p-3.5 text-left transition-colors ${
+                isSelected
+                  ? "border-[#4B72FF] bg-[#F2F1EB]/10"
+                  : "border-[#F2F1EB]/15 hover:border-[#F2F1EB]/40"
+              }`}
+            >
+              <div className="font-mono text-[10px] text-[#7D9BFF]">{s.step}</div>
+              <div className="mt-1.5 text-[14px] font-semibold">{s.title}</div>
+              <div className="mt-1 text-[12px] leading-snug text-[#F2F1EB]/65">
+                {s.detail}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+      <p className="mt-3 font-mono text-[11px] text-[#F2F1EB]/70">
+        STAGE {stages[activeStep].step}: {stages[activeStep].note}
+      </p>
+    </div>
+  );
+}
+
+function PhysLabDiagram({ compact = false }: { compact?: boolean }) {
+  const [activeStep, setActiveStep] = useState(0);
+  const stages = [
+    {
+      step: "01",
+      title: "Experiment",
+      detail: "Run the mechanics simulation",
+      note: "The learner manipulates masses, forces and motion directly in the lab.",
+    },
+    {
+      step: "02",
+      title: "Engine Computes",
+      detail: "Deterministic physics engine",
+      note: "Simulation state comes from the engine — never from the language model.",
+    },
+    {
+      step: "03",
+      title: "Tutor Explains",
+      detail: "Llama 3.1 8B tutor",
+      note: "Personalized explanations and on-demand hints, pitched to the current step.",
+    },
+    {
+      step: "04",
+      title: "Feedback Loop",
+      detail: "Diagnosis & guided retry",
+      note: "Guided feedback diagnoses the misconception behind the error.",
+    },
+  ];
+
+  return (
+    <div className="border border-[#171A18]/18 bg-[#EAE8E0]/55 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
+        <span className="font-mono text-[10px] tracking-[0.1em] text-[#777A73]">
+          TUTOR + ENGINE · PHYSLAB
+        </span>
+        <span className="font-mono text-[10px] text-[#3155D9]">
+          LLAMA 3.1 8B · DETERMINISTIC
+        </span>
+      </div>
+      <div
+        className={`mt-5 grid grid-cols-1 gap-3 ${
+          compact ? "" : "sm:grid-cols-2 lg:grid-cols-4"
+        }`}
+      >
+        {stages.map((s, idx) => {
+          const isSelected = activeStep === idx;
+          return (
+            <button
+              key={s.step}
+              type="button"
+              onClick={() => setActiveStep(idx)}
+              onMouseEnter={() => setActiveStep(idx)}
+              aria-pressed={isSelected}
+              className={`border p-3.5 text-left transition-colors ${
+                isSelected
+                  ? "border-[#3155D9] bg-[#F2F1EB]"
+                  : "border-[#171A18]/14 bg-[#F2F1EB]/75 hover:border-[#171A18]/35"
+              }`}
+            >
+              <div className="font-mono text-[10px] text-[#3155D9]">{s.step}</div>
+              <div className="mt-1.5 text-[14px] font-semibold text-[#171A18]">
+                {s.title}
+              </div>
+              <div className="mt-1 text-[12px] leading-snug text-[#5B5E58]">
+                {s.detail}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+      <p className="mt-3 font-mono text-[11px] text-[#5B5E58]">
+        STAGE {stages[activeStep].step}: {stages[activeStep].note}
+      </p>
     </div>
   );
 }
@@ -522,6 +674,8 @@ const SLUG_TO_DIAGRAM: Record<
   "divya-dristi": (compact) => <DivyaDristiFlow compact={compact} />,
   "route-optimizer": () => <RouteOptimizerDiagram />,
   ecoclean: (compact) => <EcoCleanLoop compact={compact} />,
+  "qwen-in-c": (compact) => <QwenInCDiagram compact={compact} />,
+  physlab: (compact) => <PhysLabDiagram compact={compact} />,
 };
 
 export function ProjectMedia({ project, mode = "summary" }: ProjectMediaProps) {
@@ -529,10 +683,12 @@ export function ProjectMedia({ project, mode = "summary" }: ProjectMediaProps) {
   const isCompact = mode === "summary" && project.featuredTier === "secondary";
 
   if (mode === "summary") {
+    const summaryAsset =
+      project.assets.find((a) => a.isAvailable) ?? project.assets[0];
     return (
       <div className="space-y-4">
         {renderDiagram(isCompact)}
-        {project.assets[0] && <AssetSlotFrame asset={project.assets[0]} />}
+        {summaryAsset && <AssetSlotFrame asset={summaryAsset} />}
       </div>
     );
   }

@@ -4,7 +4,9 @@ export type ProjectSlug =
   | "genz-translator"
   | "divya-dristi"
   | "route-optimizer"
-  | "ecoclean";
+  | "ecoclean"
+  | "qwen-in-c"
+  | "physlab";
 
 export interface AssetSlot {
   id: string;
@@ -61,18 +63,18 @@ export const projects: ProjectItem[] = [
     title: "KrishiMitra",
     shortTitle: "KrishiMitra",
     categories: ["AI", "Agriculture", "Robotics", "Product development"],
-    role: "AI & software development lead",
+    role: "Co-founder & CEO — AI & software",
     association: "ThinkNest",
     featuredTier: "primary",
     headline: "Technology should reach the fields, not stop at the laboratory.",
     summary:
-      "Led AI and software development for KrishiMitra, an AI-powered farm assistant designed for small-scale farmers in India.",
+      "Co-founded ThinkNest and lead AI/software for KrishiMitra, an agricultural rover system deployed across 10+ farms and supporting 50+ farmers in India.",
     highlights: [
-      "Developed a multilingual mobile application",
-      "Built AI-powered farming assistance",
-      "Tested in 7 farms",
+      "Agricultural rover with OpenCV & YOLOv8 vision",
+      "Crop, soil and environment sensing for field monitoring",
+      "Multilingual mobile application",
+      "Deployed across 10+ farms",
       "Supported more than 50 farmers",
-      "Associated with ThinkNest",
     ],
     accentTone: "cobalt",
     externalLinks: [
@@ -82,11 +84,12 @@ export const projects: ProjectItem[] = [
       },
     ],
     specs: [
-      { label: "Role", value: "AI & software development lead" },
+      { label: "Role", value: "Co-founder & CEO — AI & software" },
       { label: "Association", value: "ThinkNest" },
-      { label: "Field testing", value: "7 farms" },
+      { label: "Deployments", value: "10+ farms" },
       { label: "Farmers supported", value: "50+" },
-      { label: "Interface", value: "Multilingual mobile app" },
+      { label: "Vision & sensing", value: "OpenCV · YOLOv8 · crop/soil sensing" },
+      { label: "Interface", value: "Rover + multilingual mobile app" },
     ],
     assets: [
       {
@@ -105,9 +108,10 @@ export const projects: ProjectItem[] = [
         kind: "photograph",
         expectedPath: "/images/projects/krishimitra/field-testing.jpg",
         caption:
-          "On-farm testing across 7 participating farms (replace with approved field photograph).",
-        aspectRatio: "16 / 10",
-        alt: "KrishiMitra field testing on an Indian farm",
+          "KrishiMitra rover undergoing soil-bed testing among young plants, ahead of field deployment.",
+        aspectRatio: "4 / 5",
+        alt: "KrishiMitra agricultural rover being tested on a soil bed with young plants",
+        isAvailable: true,
       },
       {
         id: "km-hardware-proto",
@@ -115,9 +119,10 @@ export const projects: ProjectItem[] = [
         kind: "hardware",
         expectedPath: "/images/projects/krishimitra/prototype-hardware.jpg",
         caption:
-          "Hardware or field prototype setup used during trials (replace with actual photograph if applicable).",
+          "KrishiMitra rover prototype — camera unit, compute board and wheeled chassis.",
         aspectRatio: "4 / 3",
-        alt: "KrishiMitra hardware prototype",
+        alt: "KrishiMitra rover prototype with camera and compute board",
+        isAvailable: true,
       },
     ],
     caseStudySections: [
@@ -133,7 +138,7 @@ export const projects: ProjectItem[] = [
         number: "02",
         title: "Why the project was started",
         paragraphs: [
-          "Working in association with ThinkNest, KrishiMitra was started to bridge the gap between modern AI tooling and practical, field-usable decision support for small-scale farmers in India.",
+          "Co-founding ThinkNest, we started KrishiMitra to bridge the gap between modern AI tooling and practical, field-usable decision support for small-scale farmers in India.",
           "The goal from the beginning was not to build a lab demo, but a dependable assistant that farmers could actually pick up and use.",
         ],
       },
@@ -141,26 +146,27 @@ export const projects: ProjectItem[] = [
         number: "03",
         title: "What I built",
         paragraphs: [
-          "As AI and software development lead, I built the multilingual mobile application and the underlying AI-powered farming assistance pipeline.",
+          "As co-founder leading AI and software, I built the rover's vision-and-sensing pipeline, the multilingual mobile application, and the AI-powered farming assistance layer connecting them.",
         ],
         bullets: [
+          "Camera-equipped agricultural rover performing field-level monitoring.",
+          "OpenCV and YOLOv8 vision integrated with crop, soil and environment sensing.",
           "Multilingual mobile interface tailored for accessible, low-friction interaction.",
-          "AI-powered farming assistance module delivering structured, actionable guidance.",
-          "End-to-end software integration connecting user input, model inference, and localized responses.",
+          "AI-powered farming assistance delivering structured, actionable guidance.",
         ],
       },
       {
         number: "04",
         title: "Technical architecture",
         paragraphs: [
-          "The system was structured around a lightweight mobile client communicating with an AI inference and localization layer, keeping round-trip complexity low so the experience remained responsive under variable field conditions.",
+          "The rover collects crop, soil and environmental signals in the field; OpenCV/YOLOv8 vision models and the sensing layer turn those signals into structured observations, which the mobile application and AI assistance layer present to farmers in their own language — keeping round-trip complexity low so the experience remains responsive under variable field conditions.",
         ],
       },
       {
         number: "05",
         title: "Testing and feedback",
         paragraphs: [
-          "KrishiMitra was tested across 7 farms and supported more than 50 farmers. Direct field exposure surfaced real constraints around language clarity, screen readability outdoors, and how farmers phrased questions compared to textbook prompts.",
+          "KrishiMitra has been deployed across 10+ farms and supports more than 50 farmers. Direct field exposure surfaced real constraints around language clarity, screen readability outdoors, and how farmers phrased questions compared to textbook prompts.",
         ],
       },
       {
@@ -268,9 +274,9 @@ export const projects: ProjectItem[] = [
     featuredTier: "primary",
     headline: "Teaching a model to understand the language that isn't in the textbook.",
     summary:
-      "Trained GenZ Translator, a 30-million-parameter language model from scratch, designed to translate Gen Z slang into conventional English.",
+      "Trained GenZ Translator, a 29.7-million-parameter language model from scratch, designed to translate Gen Z slang into conventional English.",
     highlights: [
-      "30M-parameter model trained from scratch",
+      "29.7M-parameter model trained from scratch",
       "11K+ Hugging Face downloads",
       "Part of 15K+ total downloads across released models",
       "Open-source weights and inference availability",
@@ -287,7 +293,7 @@ export const projects: ProjectItem[] = [
       },
     ],
     specs: [
-      { label: "Parameter count", value: "30M parameters" },
+      { label: "Parameter count", value: "29.7M parameters" },
       { label: "Training regime", value: "Trained from scratch" },
       { label: "Model downloads", value: "11K+ (Hugging Face)" },
       { label: "Portfolio total", value: "15K+ across open-source models" },
@@ -308,17 +314,17 @@ export const projects: ProjectItem[] = [
     caseStudySections: [
       {
         number: "01",
-        title: "Why train a 30M-parameter model from scratch",
+        title: "Why train a 29.7M-parameter model from scratch",
         paragraphs: [
           "Informal internet language evolves faster than standard corpora, and most large models treat slang normalization as an incidental side effect of massive scale.",
-          "Training a focused 30-million-parameter model from scratch was an exercise in building a compact, purposeful system that solves a narrow linguistic translation task without unnecessary compute overhead.",
+          "Training a focused 29.7-million-parameter model from scratch was an exercise in building a compact, purposeful system that solves a narrow linguistic translation task without unnecessary compute overhead.",
         ],
       },
       {
         number: "02",
         title: "Architecture & training focus",
         paragraphs: [
-          "Built as a sequence-to-sequence / transformer translation pipeline tailored to informal-to-conventional English phrasing, keeping the parameter budget tight at 30M parameters.",
+          "Built as a sequence-to-sequence / transformer translation pipeline tailored to informal-to-conventional English phrasing, keeping the parameter budget tight at 29.7M parameters.",
         ],
       },
       {
@@ -364,9 +370,10 @@ export const projects: ProjectItem[] = [
         kind: "hardware",
         expectedPath: "/images/projects/divya-dristi/eyewear-prototype.jpg",
         caption:
-          "Actual photograph of the Divya Dristi eyewear prototype (do not include beneficiary photos without explicit permission).",
-        aspectRatio: "4 / 3",
-        alt: "Divya Dristi assistive eyewear prototype",
+          "Divya Dristi eyewear prototype — worn view, front camera and sensing modules, and internal electronics.",
+        aspectRatio: "1 / 1",
+        alt: "Divya Dristi assistive eyewear prototype worn by the builder, with front camera close-ups",
+        isAvailable: true,
       },
       {
         id: "dd-earpiece-closeup",
@@ -374,9 +381,10 @@ export const projects: ProjectItem[] = [
         kind: "hardware",
         expectedPath: "/images/projects/divya-dristi/earpiece-closeup.jpg",
         caption:
-          "Close-up of the audio earpiece and wearable electronics assembly.",
-        aspectRatio: "4 / 3",
-        alt: "Close-up of Divya Dristi earpiece hardware",
+          "Earlier Divya Dristi headset build — earpiece audio output, ultrasonic sensing and internal electronics.",
+        aspectRatio: "1 / 1",
+        alt: "Earlier Divya Dristi headset build showing earpiece, ultrasonic sensors and internal electronics",
+        isAvailable: true,
       },
     ],
     caseStudySections: [
@@ -469,11 +477,12 @@ export const projects: ProjectItem[] = [
     featuredTier: "secondary",
     headline: "Making cleanliness measurable, visible and rewarding.",
     summary:
-      "Built EcoClean, an open-source gamified cleanliness application used by school students over a six-month period.",
+      "Built EcoClean, an open-source gamified cleanliness platform with AI-vision verification, engaging 250+ school students over six months.",
     highlights: [
-      "Used by school students over a 6-month period",
-      "Experience points (XP) and monthly reward mechanics",
-      "Reported 56% reduction in trash during the project",
+      "Engaged 250+ students over a 6-month period",
+      "AI-vision verification of waste-disposal reports",
+      "Experience points (XP), streaks and monthly rewards",
+      "Reported 56% reduction in litter during the project",
       "Open-source codebase",
     ],
     accentTone: "orange",
@@ -485,8 +494,10 @@ export const projects: ProjectItem[] = [
     ],
     specs: [
       { label: "Duration", value: "6-month school deployment" },
-      { label: "Mechanics", value: "Experience points (XP) & monthly rewards" },
-      { label: "Reported outcome", value: "56% reduction in trash during project" },
+      { label: "Students engaged", value: "250+" },
+      { label: "Verification", value: "Fine-tuned AI vision model" },
+      { label: "Mechanics", value: "XP · streaks · monthly rewards" },
+      { label: "Reported outcome", value: "56% reduction in litter during project" },
       { label: "License", value: "Open source" },
     ],
     assets: [
@@ -507,14 +518,158 @@ export const projects: ProjectItem[] = [
         title: "Behavioral feedback loop",
         paragraphs: [
           "Sustaining cleanliness habits in a school environment requires making participation visible and immediately acknowledged rather than relying on one-off reminders.",
-          "EcoClean introduced an experience-point (XP) and monthly reward loop so students could track contributions consistently over six months.",
+          "EcoClean pairs camera/QR reporting with fine-tuned AI-vision verification — structured confidence outputs for waste disposal, litter reports and bin suggestions — and an experience-point (XP), streak and monthly-reward loop so students could track contributions consistently over six months.",
         ],
       },
       {
         number: "02",
         title: "Six-month observation",
         paragraphs: [
-          "Across the six-month project period with school students, a 56% reduction in trash was reported during the project.",
+          "Across the six-month project period, EcoClean engaged 250+ students and a 56% reduction in litter was reported during the project.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "qwen-in-c",
+    index: "07",
+    title: "Qwen-in-C",
+    shortTitle: "Qwen-in-C",
+    categories: ["Open source", "Systems programming", "LLM inference"],
+    role: "Creator & developer",
+    featuredTier: "secondary",
+    headline: "A transformer runtime written in C, engineered for the metal.",
+    summary:
+      "Prototyped a C-based transformer inference runtime with GGUF loading, grouped-query attention and KV caching, Q6_K kernels, AVX2 paths and top-k Mixture-of-Experts routing.",
+    highlights: [
+      "GGUF model loading and transformer inference in C",
+      "Architecture-metadata detection",
+      "Grouped-query attention with KV caching",
+      "Q6_K matrix–vector kernels with AVX2 paths",
+      "Top-k Mixture-of-Experts routing",
+    ],
+    accentTone: "ink",
+    externalLinks: [
+      {
+        label: "Source Code",
+        href: "https://github.com/Sankar-Prabhahar/qwen-in-c",
+      },
+    ],
+    specs: [
+      { label: "Language", value: "C" },
+      { label: "Model format", value: "GGUF loading & inference" },
+      { label: "Attention", value: "Grouped-query attention · KV cache" },
+      { label: "Kernels", value: "Q6_K matrix–vector · AVX2 paths" },
+      { label: "Routing", value: "Top-k Mixture-of-Experts" },
+    ],
+    assets: [
+      {
+        id: "qc-runtime-capture",
+        label: "ASSET SLOT 07A · RUNTIME CAPTURE",
+        kind: "screenshot",
+        expectedPath: "/images/projects/qwen-in-c/runtime-terminal.png",
+        caption:
+          "Terminal capture of the Qwen-in-C inference runtime (owner-supplied asset).",
+        aspectRatio: "16 / 10",
+        alt: "Qwen-in-C transformer inference runtime running in a terminal",
+      },
+    ],
+    caseStudySections: [
+      {
+        number: "01",
+        title: "Why a runtime in C",
+        paragraphs: [
+          "High-level frameworks hide everything that makes inference fast or slow: memory layout, kernel shapes, cache behaviour. Writing the runtime in C forces those decisions into the open — and makes performance a property of the code, not the framework.",
+        ],
+      },
+      {
+        number: "02",
+        title: "Architecture: from GGUF to tokens",
+        paragraphs: [
+          "The runtime loads GGUF models and detects architecture metadata before execution, then runs transformer inference with grouped-query attention and KV caching so long generations reuse computed state instead of recomputing it.",
+        ],
+        bullets: [
+          "GGUF model loading with architecture-metadata detection.",
+          "Grouped-query attention (GQA) with KV caching.",
+          "Top-k Mixture-of-Experts routing over the model's experts.",
+        ],
+      },
+      {
+        number: "03",
+        title: "Kernels: Q6_K and AVX2",
+        paragraphs: [
+          "The hot path is matrix–vector multiplication against quantized weights. Q6_K kernels with AVX2 vector paths keep that inner loop tight, which is where a hand-written runtime earns its keep over a naive implementation.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "physlab",
+    index: "08",
+    title: "PhysLab",
+    shortTitle: "PhysLab",
+    categories: ["AI", "Computational physics", "Education"],
+    role: "Creator & developer",
+    featuredTier: "secondary",
+    headline: "Where the tutor explains — and the engine decides.",
+    summary:
+      "Built PhysLab, an AI-assisted virtual physics laboratory combining a Llama 3.1 8B tutor with a deterministic physics engine for interactive mechanics experiments.",
+    highlights: [
+      "Llama 3.1 8B tutor paired with a deterministic physics engine",
+      "Personalized concept explanations and hints",
+      "Guided feedback with error diagnosis",
+      "Interactive mechanics experiments",
+    ],
+    accentTone: "cobalt",
+    externalLinks: [
+      {
+        label: "Source Code",
+        href: "https://github.com/Sankar-Prabhahar/PhysLab",
+      },
+    ],
+    specs: [
+      { label: "AI tutor", value: "Llama 3.1 8B" },
+      { label: "Physics engine", value: "Deterministic simulation" },
+      { label: "Feedback", value: "Explanations · hints · error diagnosis" },
+      { label: "Domain", value: "Interactive mechanics experiments" },
+    ],
+    assets: [
+      {
+        id: "pl-interface-capture",
+        label: "ASSET SLOT 08A · INTERFACE CAPTURE",
+        kind: "screenshot",
+        expectedPath: "/images/projects/physlab/interface.png",
+        caption:
+          "PhysLab interface during an interactive mechanics experiment (owner-supplied asset).",
+        aspectRatio: "16 / 10",
+        alt: "PhysLab virtual physics laboratory interface",
+      },
+    ],
+    caseStudySections: [
+      {
+        number: "01",
+        title: "Tutor and engine, separate jobs",
+        paragraphs: [
+          "A language model alone will happily explain physics it cannot compute. PhysLab splits the work: a Llama 3.1 8B tutor handles explanation, hints and dialogue, while a deterministic physics engine owns the simulation — so every number the tutor discusses comes from the engine, not from the model's imagination.",
+        ],
+      },
+      {
+        number: "02",
+        title: "Feedback that diagnoses",
+        paragraphs: [
+          "When an experiment goes wrong, the tutor doesn't just mark it incorrect. Guided feedback targets the specific misconception behind the error, pairing personalized concept explanations with hints that let the student retry with understanding.",
+        ],
+        bullets: [
+          "Personalized concept explanations pitched to the learner's current step.",
+          "Hints on demand instead of answers on tap.",
+          "Error diagnosis tied to the deterministic engine's actual state.",
+        ],
+      },
+      {
+        number: "03",
+        title: "Interactive mechanics experiments",
+        paragraphs: [
+          "Students run mechanics experiments directly in the lab, observe outcomes from the engine, and discuss them with the tutor — turning passive reading about motion and forces into manipulation, prediction and correction.",
         ],
       },
     ],

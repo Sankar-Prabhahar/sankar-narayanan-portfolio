@@ -57,22 +57,29 @@ export function ExperienceTimeline() {
     <section
       id="research"
       ref={sectionRef}
-      className="bg-[#F2F1EB] py-14 sm:py-18 lg:py-22"
+      className="relative overflow-hidden bg-[#F2F1EB] py-16 sm:py-20 lg:py-28"
       aria-labelledby="research-heading"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <span
+        aria-hidden="true"
+        className="ghost-outline pointer-events-none absolute -top-4 right-2 hidden select-none font-display text-[12rem] italic leading-none lg:block"
+      >
+        research
+      </span>
+      <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         {/* Page header */}
-        <div className="grid grid-cols-1 gap-8 border-b border-hairline pb-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 border-b border-hairline pb-12 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-7">
             <p
               data-research-fade
-              className="font-mono text-[11px] tracking-[0.12em] text-[#777A73]"
+              className="flex items-center gap-3 font-mono text-[11px] tracking-[0.12em] text-[#777A73]"
             >
+              <span className="h-px w-8 bg-[#3155D9]" aria-hidden="true" />
               {siteConfig.researchSection.eyebrow}
             </p>
             <h1
               id="research-heading"
-              className="mt-3 overflow-hidden pb-1 font-display text-[clamp(2.5rem,4.5vw,3.9rem)] leading-[1.04] tracking-[-0.02em] text-[#171A18]"
+              className="mt-4 overflow-hidden pb-1 font-display text-[clamp(2.7rem,5vw,4.6rem)] leading-[1.03] tracking-[-0.02em] text-[#171A18]"
             >
               <span data-research-line className="block">
                 {siteConfig.researchSection.heading}
@@ -91,8 +98,14 @@ export function ExperienceTimeline() {
         {/* Highlighted Publication Monograph Strip */}
         <div
           data-research-fade
-          className="my-10 grid grid-cols-1 border border-[#171A18]/18 bg-[#111918] text-[#F2F1EB] lg:grid-cols-12"
+          className="relative my-12 grid grid-cols-1 overflow-hidden border border-[#171A18]/18 bg-[#111918] text-[#F2F1EB] shadow-[0_32px_70px_-28px_rgba(17,25,24,0.65)] lg:grid-cols-12"
         >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[7rem] italic leading-none text-[#F2F1EB]/[0.05]"
+          >
+            ∂u/∂t + (u·∇)u = −∇p + ν∇²u
+          </span>
           <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-8">
             <div>
               <span className="font-mono text-[10px] tracking-[0.12em] text-[#D96C4C]">
@@ -140,7 +153,7 @@ export function ExperienceTimeline() {
 
         {/* Experience & Research Timeline */}
         <div className="grid grid-cols-1 gap-10 pt-4 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
             <h2 className="font-mono text-[11px] tracking-[0.12em] text-[#777A73]">
               RESEARCH &amp; ENGINEERING RECORD
             </h2>
@@ -157,13 +170,18 @@ export function ExperienceTimeline() {
                 <li
                   key={exp.id}
                   data-exp-item
-                  className="grid grid-cols-1 gap-4 py-7 sm:grid-cols-12 sm:gap-6"
+                  className="group grid grid-cols-1 gap-4 px-3 py-8 transition-colors duration-300 hover:bg-[#EAE8E0]/70 sm:grid-cols-12 sm:gap-6"
                 >
                   <div className="sm:col-span-4">
-                    <div className="font-mono text-[11px] text-[#3155D9]">
-                      0{idx + 1} · {exp.period.toUpperCase()}
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="font-display text-[26px] italic leading-none text-[#3155D9]/40 transition-colors group-hover:text-[#3155D9]">
+                        0{idx + 1}
+                      </span>
+                      <span className="font-mono text-[10px] tracking-[0.1em] text-[#3155D9]">
+                        {exp.period.toUpperCase()}
+                      </span>
                     </div>
-                    <div className="mt-1.5 text-[15px] font-semibold text-[#171A18]">
+                    <div className="mt-2 font-display text-[20px] leading-tight text-[#171A18]">
                       {exp.organization}
                     </div>
                     <div className="mt-0.5 font-mono text-[11px] text-[#777A73]">
@@ -201,6 +219,29 @@ export function ExperienceTimeline() {
                 </li>
               ))}
             </ol>
+          </div>
+        </div>
+
+        {/* Leadership & Recognition */}
+        <div data-research-fade className="mt-16 border-t border-hairline pt-10">
+          <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.12em] text-[#777A73]">
+            <span className="h-px w-8 bg-[#D96C4C]" aria-hidden="true" />
+            LEADERSHIP &amp; RECOGNITION
+          </p>
+          <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {siteConfig.recognition.map((item) => (
+              <div
+                key={item.title}
+                className="border border-hairline bg-[#EAE8E0]/55 p-6 shadow-[0_18px_40px_-24px_rgba(23,26,24,0.4)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_50px_-24px_rgba(23,26,24,0.45)] sm:p-7"
+              >
+                <h3 className="font-display text-[22px] leading-tight text-[#171A18]">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-[14px] leading-[1.65] text-[#5B5E58]">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

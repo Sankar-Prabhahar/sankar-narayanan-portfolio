@@ -42,7 +42,7 @@ function resolveSiteUrl(): string {
 export const siteConfig = {
   name: "Sankar Narayanan",
   wordmark: "SANKAR",
-  location: "India",
+  location: "Silvassa, India",
   roleTag: "STUDENT RESEARCHER · BUILDER · INDIA",
   title: "Sankar Narayanan — AI, Computational Physics & Robotics",
   description:
@@ -92,9 +92,9 @@ export const siteConfig = {
       context: "Through KrishiMitra",
     },
     {
-      value: "7",
-      label: "Farms field-tested",
-      context: "KrishiMitra deployments",
+      value: "10+",
+      label: "Farms reached",
+      context: "KrishiMitra rover deployments",
     },
     {
       value: "2",
@@ -127,28 +127,29 @@ export const siteConfig = {
       },
       {
         id: "iit-madras",
-        role: "Student Research Intern",
-        organization: "IIT Madras",
-        period: "Ongoing Research",
+        role: "Research Intern",
+        organization: "IIT Madras — Computational Physics Lab",
+        period: "10-week internship",
         location: "Chennai, India",
         summary:
-          "Worked with a PhD professor on implementing quantum machine-learning models using Python and Qiskit for ongoing research.",
+          "Worked with a PhD professor on implementing quantum machine-learning models using Python and Qiskit, and applying machine-learning methods to computational-physics workflows.",
         highlights: [
           "Implemented parameterized quantum circuits and hybrid QML training workflows in Python and Qiskit.",
+          "Explored quantum machine learning and computational-physics workflows for scientific problems.",
         ],
-        note: "Research is ongoing and unpublished; technical details remain under academic confidentiality.",
+        note: "Research is unpublished; technical details remain under academic confidentiality.",
       },
       {
         id: "thinknest-krishimitra",
-        role: "AI & Software Lead",
+        role: "Co-founder & CEO — AI & Software",
         organization: "ThinkNest / KrishiMitra",
-        period: "Product & Field Engineering",
-        location: "India",
+        period: "Sep 2024 — Present",
+        location: "Silvassa, India",
         summary:
-          "Led AI and software development for the multilingual farming assistant designed for small-scale farmers.",
+          "Co-founded ThinkNest and lead AI/software for KrishiMitra, an agricultural rover system deployed across 10+ farms and supporting 50+ farmers, integrating OpenCV, YOLOv8 and crop/soil/environment sensing for field-level monitoring.",
         highlights: [
-          "Architected the mobile application, multilingual interface, and AI assistance pipeline.",
-          "Tested across 7 farms and supported more than 50 farmers.",
+          "Architected the rover vision pipeline, mobile application, multilingual interface, and AI assistance system.",
+          "Deployed across 10+ farms and supported more than 50 farmers.",
         ],
       },
       {
@@ -160,12 +161,50 @@ export const siteConfig = {
         summary:
           "Trained and released GenZ Translator and other open-source language models from scratch.",
         highlights: [
-          "Trained a 30M-parameter translation model with 11K+ downloads on Hugging Face.",
+          "Trained a 29.7M-parameter translation model with 11K+ downloads on Hugging Face.",
           "Surpassed 15K+ cumulative downloads across released open-source models.",
         ],
       },
     ] as ExperienceItem[],
   },
+  education: [
+    {
+      institution: "Mount Litera Zee School — CBSE",
+      qualification:
+        "Class XII · Science (Physics, Chemistry, Mathematics, Computer Science)",
+      period: "Expected 2027",
+    },
+    {
+      institution: "CBSE Class X Board",
+      qualification:
+        "92% overall · Social Science 100/100 · Mathematics 98/100",
+      period: "Completed",
+    },
+  ],
+  recognition: [
+    {
+      title: "Student Council President (2026–27)",
+      detail:
+        "Founded four student clubs, engaged 100+ students and coordinated 13+ student projects.",
+    },
+    {
+      title: "ThinkNest / KrishiMitra recognition",
+      detail:
+        "VBYLD National — 2nd Place · RVBP 2025 — 1st Place · RVBP 2026 (DNH) — 2nd Place. Central Government recognition with commendation and funding support from IAS Priyank Kishore.",
+    },
+  ],
+  skills: [
+    {
+      group: "LLMs & AI",
+      items:
+        "Transformer training · Tokenizer design · LLM integration · MoE routing · GGUF · ONNX · INT8 quantization · Gemini API · Multimodal vision",
+    },
+    {
+      group: "Engineering",
+      items:
+        "Python · C · TypeScript/JavaScript · PyTorch · OpenCV · YOLOv8 · React · REST APIs · Supabase · OSRM · Leaflet · Computational physics · Quantum ML",
+    },
+  ],
   aboutSection: {
     eyebrow: "03 / THINKING & DISCIPLINES",
     heading: "A little about how I think.",
@@ -232,8 +271,13 @@ export const siteConfig = {
         handle: "linkedin.com/in/sankara-narayanan-907764404",
         isExternal: true,
       },
-      // Add an { id: "email", href: "mailto:…", handle: "…" } entry here
-      // with a real address to show the email row + copy-address box.
+      {
+        id: "email",
+        label: "Email",
+        href: "mailto:sankaranarayanan2910@gmail.com",
+        handle: "sankaranarayanan2910@gmail.com",
+        isExternal: false,
+      },
       {
         id: "cv",
         label: "Curriculum Vitae",

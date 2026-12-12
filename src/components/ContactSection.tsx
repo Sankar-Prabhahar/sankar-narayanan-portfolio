@@ -87,21 +87,28 @@ export function ContactSection() {
     <section
       id="contact"
       ref={sectionRef}
-      className="bg-[#F2F1EB] py-14 sm:py-18 lg:py-24"
+      className="relative overflow-hidden bg-[#F2F1EB] py-16 sm:py-20 lg:py-28"
       aria-labelledby="contact-heading"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <span
+        aria-hidden="true"
+        className="ghost-outline pointer-events-none absolute -top-4 right-2 hidden select-none font-display text-[12rem] italic leading-none lg:block"
+      >
+        contact
+      </span>
+      <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <p
               data-contact-fade
-              className="font-mono text-[11px] tracking-[0.12em] text-[#777A73]"
+              className="flex items-center gap-3 font-mono text-[11px] tracking-[0.12em] text-[#777A73]"
             >
+              <span className="h-px w-8 bg-[#3155D9]" aria-hidden="true" />
               {siteConfig.contactSection.eyebrow}
             </p>
             <h1
               id="contact-heading"
-              className="mt-3 overflow-hidden pb-1 font-display text-[clamp(2.6rem,4.6vw,4.1rem)] leading-[1.03] tracking-[-0.02em] text-[#171A18]"
+              className="mt-4 overflow-hidden pb-1 font-display text-[clamp(2.8rem,5.2vw,4.9rem)] leading-[1.02] tracking-[-0.02em] text-[#171A18]"
             >
               <span data-contact-line className="block">
                 {siteConfig.contactSection.heading}
@@ -157,31 +164,31 @@ export function ContactSection() {
                       <div className="flex items-center gap-2.5">
                         {link.id === "email" && (
                           <Mail
-                            className="h-4 w-4 text-[#777A73] transition-colors group-hover:text-[#3155D9]"
+                            className="h-4 w-4 text-[#777A73] transition-colors duration-300 group-hover:text-[#7D9BFF]"
                             aria-hidden="true"
                           />
                         )}
                         {link.id === "cv" && (
                           <FileText
-                            className="h-4 w-4 text-[#777A73] transition-colors group-hover:text-[#3155D9]"
+                            className="h-4 w-4 text-[#777A73] transition-colors duration-300 group-hover:text-[#7D9BFF]"
                             aria-hidden="true"
                           />
                         )}
-                        <span className="text-[17px] font-medium text-[#171A18] transition-colors group-hover:text-[#3155D9]">
+                        <span className="text-[17px] font-medium text-[#171A18] transition-colors duration-300 group-hover:text-[#F2F1EB]">
                           {link.label}
                         </span>
                       </div>
-                      <span className="break-all font-mono text-[11px] text-[#777A73] sm:hidden">
+                      <span className="break-all font-mono text-[11px] text-[#777A73] transition-colors duration-300 group-hover:text-[#F2F1EB]/60 sm:hidden">
                         {link.handle}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="hidden font-mono text-[12px] text-[#777A73] sm:inline">
+                      <span className="hidden font-mono text-[12px] text-[#777A73] transition-colors duration-300 group-hover:text-[#F2F1EB]/60 sm:inline">
                         {link.handle}
                       </span>
                       <ArrowUpRight
-                        className="h-4 w-4 shrink-0 text-[#777A73] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#3155D9]"
+                        className="h-4 w-4 shrink-0 text-[#777A73] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#7D9BFF]"
                         aria-hidden="true"
                       />
                     </div>
@@ -194,7 +201,7 @@ export function ContactSection() {
                     href={link.href}
                     data-contact-row
                     data-cursor="OPEN"
-                    className="group flex items-center justify-between gap-4 border-b border-hairline py-5 transition-colors hover:border-[#3155D9]"
+                    className="group flex items-center justify-between gap-4 border-b border-hairline px-3 py-5 transition-colors duration-300 hover:bg-[#171A18]"
                   >
                     {content}
                   </Link>
@@ -206,7 +213,7 @@ export function ContactSection() {
                     data-cursor="OPEN"
                     target={link.isExternal ? "_blank" : undefined}
                     rel={link.isExternal ? "noopener noreferrer" : undefined}
-                    className="group flex items-center justify-between gap-4 border-b border-hairline py-5 transition-colors hover:border-[#3155D9]"
+                    className="group flex items-center justify-between gap-4 border-b border-hairline px-3 py-5 transition-colors duration-300 hover:bg-[#171A18]"
                   >
                     {content}
                   </a>

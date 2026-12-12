@@ -669,6 +669,8 @@ export function FieldUniverseCanvas({
 
     let dampedProgress = 0;
     let dampedDarkMix = 0;
+    let hudChapters: Array<{ label: string; el: Element }> | null = null;
+    let hudFrame = 0;
     const camPos = new THREE.Vector3(0.85, 0.95, 7.25);
     const camTarget = new THREE.Vector3(-1.35, -0.05, 0.0);
     const samplePos = new THREE.Vector3();
@@ -764,7 +766,7 @@ export function FieldUniverseCanvas({
 
       // Vector Field InstancedMesh
       const vecTargetOp =
-        fieldMode === "vectors" ? 0.85 : 0.14 + dampedDarkMix * 0.36;
+        fieldMode === "vectors" ? 0.85 : 0.05 + dampedDarkMix * 0.1;
       vecMat.opacity = THREE.MathUtils.damp(vecMat.opacity, vecTargetOp, 5.0, dt);
       vectorMesh.visible = vecMat.opacity > 0.02;
       if (vectorMesh.visible) {
@@ -806,16 +808,28 @@ export function FieldUniverseCanvas({
         mMat.color.copy(idx === 2 ? colorTerracotta : colorCobalt);
       });
 
-      // Live HUD telemetry update
+      // Live HUD telemetry update — chapter from the section actually in view
       if (hudChapterRef.current && hudTelemetryRef.current) {
-        const ch =
-          dampedProgress < 0.25
-            ? "01 · FIELD"
-            : dampedProgress < 0.55
-            ? "02 · EQUATION"
-            : dampedProgress < 0.85
-            ? "03 · SYSTEMS"
-            : "04 · PORTAL";
+        hudFrame += 1;
+        if (!hudChapters || hudFrame % 30 === 0) {
+          const lookup: Array<[string, string]> = [
+            ["01 · FIELD", '[aria-labelledby="hero-heading"]'],
+            ["02 · EQUATION", '[aria-labelledby="chapter-equation-heading"]'],
+            ["03 · SYSTEMS", '[aria-labelledby="home-index-heading"]'],
+            ["04 · PORTAL", "#home-portals"],
+          ];
+          hudChapters = lookup
+            .map(([label, selector]) => {
+              const el = document.querySelector(selector);
+              return el ? { label, el } : null;
+            })
+            .filter((c): c is { label: string; el: Element } => c !== null);
+        }
+        let ch = "01 · FIELD";
+        const midY = window.innerHeight * 0.45;
+        for (const chapter of hudChapters) {
+          if (chapter.el.getBoundingClientRect().top <= midY) ch = chapter.label;
+        }
         hudChapterRef.current.textContent = ch;
 
         const hwHere = channelHalfWidth(probe.active ? probe.x : 0, elapsed);
@@ -842,6 +856,7 @@ export function FieldUniverseCanvas({
     document.addEventListener("visibilitychange", onVisibilityChange);
 
     const onResize = () => {
+      hudChapters = null;
       const w = window.innerWidth;
       const h = Math.max(1, window.innerHeight);
       camera.aspect = w / h;
@@ -853,14 +868,22 @@ export function FieldUniverseCanvas({
     };
     window.addEventListener("resize", onResize);
 
-    const footerEl = document.querySelector("footer");
+    const hideTargets = [
+      document.querySelector("footer"),
+      document.querySelector("#home-portals"),
+    ].filter((el): el is Element => el !== null);
     let footerObserver: IntersectionObserver | null = null;
-    if (footerEl && hudPillRef.current) {
+    if (hideTargets.length > 0 && hudPillRef.current) {
+      const intersecting = new Set<Element>();
       footerObserver = new IntersectionObserver(
-        ([entry]) => {
+        (entries) => {
           if (!hudPillRef.current) return;
+          for (const entry of entries) {
+            if (entry.isIntersecting) intersecting.add(entry.target);
+            else intersecting.delete(entry.target);
+          }
           const pill = hudPillRef.current as HTMLElement & { inert?: boolean };
-          if (entry.isIntersecting) {
+          if (intersecting.size > 0) {
             pill.style.opacity = "0";
             pill.style.pointerEvents = "none";
             pill.inert = true;
@@ -872,7 +895,7 @@ export function FieldUniverseCanvas({
         },
         { threshold: 0.05 }
       );
-      footerObserver.observe(footerEl);
+      hideTargets.forEach((el) => footerObserver?.observe(el));
     }
 
     rafId = requestAnimationFrame(animate);

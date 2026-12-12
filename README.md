@@ -4,8 +4,9 @@ Personal portfolio and research journal of **Sankar Narayanan**, a student
 researcher working across AI, computational physics, robotics, and practical
 engineering.
 
-Live sections: Home (interactive Three.js flow-field), Selected Work (6 case
-studies), Research & Experience, About, Contact, and a printable CV (`/cv`).
+Live sections: Home (interactive Three.js flow-field), Selected Work (8 case
+studies), Research & Experience, About, Contact, and a printable CV (`/cv`)
+with a downloadable resume PDF (`/cv/sankar-narayanan-resume.pdf`).
 
 ## Stack
 
@@ -43,7 +44,7 @@ npm audit
    (Next.js, build `npm run build`) are correct, no extra config needed.
 2. If you use a custom domain, set `NEXT_PUBLIC_SITE_URL` to that domain in
    the project's Environment Variables and redeploy.
-3. The root route, `/work`, all six `/work/[slug]` case studies, `/research`,
+3. The root route, `/work`, all eight `/work/[slug]` case studies, `/research`,
    `/about`, `/contact`, and `/cv` are statically generated.
 
 ## Editing content

@@ -56,22 +56,29 @@ export function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="bg-[#F2F1EB] py-14 sm:py-18 lg:py-22"
+      className="relative overflow-hidden bg-[#F2F1EB] py-16 sm:py-20 lg:py-28"
       aria-labelledby="about-heading"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <span
+        aria-hidden="true"
+        className="ghost-outline pointer-events-none absolute -top-4 right-2 hidden select-none font-display text-[12rem] italic leading-none lg:block"
+      >
+        about
+      </span>
+      <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column: editorial narrative */}
           <div className="lg:col-span-6">
             <p
               data-about-fade
-              className="font-mono text-[11px] tracking-[0.12em] text-[#777A73]"
+              className="flex items-center gap-3 font-mono text-[11px] tracking-[0.12em] text-[#777A73]"
             >
+              <span className="h-px w-8 bg-[#3155D9]" aria-hidden="true" />
               {siteConfig.aboutSection.eyebrow}
             </p>
             <h1
               id="about-heading"
-              className="mt-3 overflow-hidden pb-1 font-display text-[clamp(2.5rem,4.4vw,3.8rem)] leading-[1.05] tracking-[-0.02em] text-[#171A18]"
+              className="mt-4 overflow-hidden pb-1 font-display text-[clamp(2.7rem,4.8vw,4.4rem)] leading-[1.04] tracking-[-0.02em] text-[#171A18]"
             >
               <span data-about-line className="block">
                 {siteConfig.aboutSection.heading}
@@ -94,7 +101,7 @@ export function AboutSection() {
                 WORKING METHOD
               </div>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="border border-hairline bg-[#EAE8E0]/45 p-4">
+                <div className="border border-hairline bg-[#EAE8E0]/45 p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-20px_rgba(23,26,24,0.45)]">
                   <div className="font-mono text-[10px] text-[#3155D9]">01</div>
                   <div className="mt-1.5 text-[14px] font-semibold text-[#171A18]">
                     Model the physics
@@ -104,7 +111,7 @@ export function AboutSection() {
                     a benchmark dataset.
                   </p>
                 </div>
-                <div className="border border-hairline bg-[#EAE8E0]/45 p-4">
+                <div className="border border-hairline bg-[#EAE8E0]/45 p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-20px_rgba(23,26,24,0.45)]">
                   <div className="font-mono text-[10px] text-[#3155D9]">02</div>
                   <div className="mt-1.5 text-[14px] font-semibold text-[#171A18]">
                     Build the prototype
@@ -114,7 +121,7 @@ export function AboutSection() {
                     form factors quickly.
                   </p>
                 </div>
-                <div className="border border-hairline bg-[#EAE8E0]/45 p-4">
+                <div className="border border-hairline bg-[#EAE8E0]/45 p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_-20px_rgba(23,26,24,0.45)]">
                   <div className="font-mono text-[10px] text-[#D96C4C]">03</div>
                   <div className="mt-1.5 text-[14px] font-semibold text-[#171A18]">
                     Test in reality
@@ -130,7 +137,7 @@ export function AboutSection() {
 
           {/* Right column: interactive editorial notebook / discipline index */}
           <div data-about-fade className="lg:col-span-6">
-            <div className="border border-hairline bg-[#EAE8E0]/55 p-6 sm:p-8">
+            <div className="relative overflow-hidden border border-hairline bg-[#EAE8E0]/55 p-6 shadow-[0_24px_55px_-28px_rgba(23,26,24,0.4)] sm:p-8">
               <div className="flex items-center justify-between border-b border-hairline pb-3">
                 <span className="font-mono text-[11px] tracking-[0.1em] text-[#777A73]">
                   RESEARCH &amp; ENGINEERING INTERESTS
@@ -149,7 +156,7 @@ export function AboutSection() {
                       data-about-row
                       onMouseEnter={() => setSelectedCode(interest.code)}
                       onClick={() => setSelectedCode(interest.code)}
-                      className={`grid grid-cols-1 gap-1 px-2 py-4 transition-colors sm:grid-cols-12 sm:items-baseline sm:gap-4 ${
+                      className={`grid grid-cols-1 gap-1 px-2 py-4 transition-all duration-300 hover:translate-x-1 sm:grid-cols-12 sm:items-baseline sm:gap-4 ${
                         isActive ? "bg-[#F2F1EB]" : ""
                       }`}
                     >
@@ -161,7 +168,11 @@ export function AboutSection() {
                         >
                           {interest.code}
                         </span>
-                        <span className="text-[15px] font-medium text-[#171A18]">
+                        <span
+                          className={`text-[16px] font-medium transition-colors ${
+                            isActive ? "text-[#3155D9]" : "text-[#171A18]"
+                          }`}
+                        >
                           {interest.title}
                         </span>
                       </dt>

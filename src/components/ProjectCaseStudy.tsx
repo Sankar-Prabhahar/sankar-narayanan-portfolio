@@ -98,8 +98,14 @@ export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
       </div>
 
       {/* Case Study Header */}
-      <header className="border-b border-hairline py-12 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <header className="relative overflow-hidden border-b border-hairline py-14 sm:py-18 lg:py-24">
+        <span
+          aria-hidden="true"
+          className="ghost-outline pointer-events-none absolute right-2 top-2 hidden select-none font-display text-[13rem] leading-none lg:block"
+        >
+          {project.index}
+        </span>
+        <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-8">
               <div
@@ -111,7 +117,7 @@ export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
                 <span>{project.categories.join(" · ").toUpperCase()}</span>
               </div>
 
-              <h1 className="mt-4 overflow-hidden pb-1 font-display text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.03] tracking-[-0.02em] text-[#171A18]">
+              <h1 className="mt-4 overflow-hidden pb-1 font-display text-[clamp(2.8rem,5.4vw,5.2rem)] leading-[1.02] tracking-[-0.02em] text-[#171A18]">
                 <span data-cs-line className="block">
                   {project.title}
                 </span>
@@ -119,7 +125,7 @@ export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
 
               <p
                 data-cs-fade
-                className="mt-5 font-display text-[22px] italic leading-[1.3] text-[#3155D9] sm:text-[26px]"
+                className="mt-6 font-display text-[25px] italic leading-[1.28] text-[#3155D9] sm:text-[31px]"
               >
                 “{project.headline}”
               </p>
@@ -151,8 +157,8 @@ export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
             </div>
 
             {/* Specification Panel */}
-            <aside aria-label="Project specifications" className="lg:col-span-4">
-              <div className="border border-hairline bg-[#EAE8E0]/60 p-5 sm:p-6">
+            <aside aria-label="Project specifications" className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+              <div className="border border-hairline bg-[#EAE8E0]/80 p-5 shadow-[0_24px_50px_-26px_rgba(23,26,24,0.45)] backdrop-blur-sm sm:p-6">
                 <div className="border-b border-hairline pb-3 font-mono text-[11px] tracking-[0.1em] text-[#777A73]">
                   SPECIFICATION SHEET
                 </div>
@@ -214,10 +220,10 @@ export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
                 className="grid grid-cols-1 gap-5 py-8 sm:py-10 lg:grid-cols-12 lg:gap-12"
               >
                 <div className="lg:col-span-4">
-                  <span className="font-mono text-[11px] text-[#3155D9]">
+                  <span className="font-display text-[44px] italic leading-[0.9] text-[#3155D9]/35">
                     {sec.number}
                   </span>
-                  <h2 className="mt-1.5 font-display text-[28px] leading-[1.15] text-[#171A18]">
+                  <h2 className="mt-2 font-display text-[32px] leading-[1.12] text-[#171A18]">
                     {sec.title}
                   </h2>
                 </div>
@@ -261,13 +267,13 @@ export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
           <Link
             href={`/work/${prev.slug}`}
             data-cursor="PREV"
-            className="group flex flex-col justify-between px-5 py-8 transition-colors hover:bg-[#EAE8E0] sm:px-8 lg:px-12"
+            className="group flex flex-col justify-between px-5 py-10 transition-colors duration-300 hover:bg-[#171A18] sm:px-8 lg:px-12"
           >
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-[#777A73]">
-              <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-[#777A73] transition-colors duration-300 group-hover:text-[#F2F1EB]/55">
+              <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1 group-hover:text-[#E08A6D]" />
               <span>PREVIOUS · {prev.index}</span>
             </span>
-            <span className="mt-2 font-display text-[26px] text-[#171A18] transition-colors group-hover:text-[#3155D9]">
+            <span className="mt-3 font-display text-[30px] text-[#171A18] transition-colors duration-300 group-hover:text-[#F2F1EB]">
               {prev.title}
             </span>
           </Link>
@@ -275,13 +281,13 @@ export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
           <Link
             href={`/work/${next.slug}`}
             data-cursor="NEXT"
-            className="group flex flex-col items-start justify-between px-5 py-8 text-left transition-colors hover:bg-[#EAE8E0] sm:items-end sm:px-8 sm:text-right lg:px-12"
+            className="group flex flex-col items-start justify-between px-5 py-10 text-left transition-colors duration-300 hover:bg-[#171A18] sm:items-end sm:px-8 sm:text-right lg:px-12"
           >
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-[#777A73]">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-[#777A73] transition-colors duration-300 group-hover:text-[#F2F1EB]/55">
               <span>NEXT · {next.index}</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 group-hover:text-[#E08A6D]" />
             </span>
-            <span className="mt-2 font-display text-[26px] text-[#171A18] transition-colors group-hover:text-[#3155D9]">
+            <span className="mt-3 font-display text-[30px] text-[#171A18] transition-colors duration-300 group-hover:text-[#F2F1EB]">
               {next.title}
             </span>
           </Link>

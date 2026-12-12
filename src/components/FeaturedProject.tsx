@@ -16,7 +16,7 @@ type FilterKey = "all" | "ai-ml" | "physics-algo" | "hardware-field" | "open-sou
 const FILTERS: { key: FilterKey; label: string; slugs: string[] }[] = [
   {
     key: "all",
-    label: "All (06)",
+    label: "All (08)",
     slugs: [
       "krishimitra",
       "pinn-research",
@@ -24,17 +24,19 @@ const FILTERS: { key: FilterKey; label: string; slugs: string[] }[] = [
       "divya-dristi",
       "route-optimizer",
       "ecoclean",
+      "qwen-in-c",
+      "physlab",
     ],
   },
   {
     key: "ai-ml",
     label: "AI & ML",
-    slugs: ["krishimitra", "pinn-research", "genz-translator", "divya-dristi", "route-optimizer"],
+    slugs: ["krishimitra", "pinn-research", "genz-translator", "divya-dristi", "route-optimizer", "physlab"],
   },
   {
     key: "physics-algo",
     label: "Physics & Algorithms",
-    slugs: ["pinn-research", "route-optimizer"],
+    slugs: ["pinn-research", "route-optimizer", "physlab"],
   },
   {
     key: "hardware-field",
@@ -44,7 +46,7 @@ const FILTERS: { key: FilterKey; label: string; slugs: string[] }[] = [
   {
     key: "open-source",
     label: "Open Source",
-    slugs: ["genz-translator", "ecoclean"],
+    slugs: ["genz-translator", "ecoclean", "qwen-in-c", "physlab"],
   },
 ];
 
@@ -58,9 +60,15 @@ function PrimaryProjectFeature({
   return (
     <article
       data-project-reveal
-      className="border-t border-hairline py-12 sm:py-16 lg:py-20"
+      className="relative border-t border-hairline py-14 sm:py-18 lg:py-24"
     >
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+      <span
+        aria-hidden="true"
+        className="ghost-outline pointer-events-none absolute right-0 top-4 hidden select-none font-display text-[10rem] leading-none lg:block"
+      >
+        {project.index}
+      </span>
+      <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Editorial narrative column */}
         <div
           className={`flex flex-col justify-between lg:col-span-5 ${
@@ -74,11 +82,11 @@ function PrimaryProjectFeature({
               <span>{project.categories.join(" · ").toUpperCase()}</span>
             </div>
 
-            <h2 className="mt-4 font-display text-[clamp(2rem,3.4vw,3rem)] leading-[1.08] tracking-[-0.015em] text-[#171A18]">
+            <h2 className="mt-4 font-display text-[clamp(2.2rem,3.8vw,3.6rem)] leading-[1.05] tracking-[-0.015em] text-[#171A18]">
               {project.title}
             </h2>
 
-            <p className="mt-4 font-display text-[21px] italic leading-[1.3] text-[#3155D9] sm:text-[23px]">
+            <p className="mt-5 font-display text-[24px] italic leading-[1.3] text-[#3155D9] sm:text-[27px]">
               “{project.headline}”
             </p>
 
@@ -124,7 +132,9 @@ function PrimaryProjectFeature({
             reversed ? "lg:order-1" : "lg:order-2"
           }`}
         >
-          <ProjectMedia project={project} mode="summary" />
+          <div className="shadow-[0_28px_60px_-28px_rgba(23,26,24,0.4)]">
+            <ProjectMedia project={project} mode="summary" />
+          </div>
         </div>
       </div>
     </article>
@@ -135,7 +145,7 @@ function SecondaryProjectRow({ project }: { project: ProjectItem }) {
   return (
     <article
       data-project-reveal
-      className="flex flex-col justify-between border border-hairline bg-[#F2F1EB] p-6 transition-colors hover:border-[#171A18]/35 sm:p-7"
+      className="group flex flex-col justify-between border border-hairline bg-[#F2F1EB] p-6 shadow-[0_16px_40px_-24px_rgba(23,26,24,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-[#171A18]/45 hover:shadow-[0_28px_56px_-24px_rgba(23,26,24,0.45)] sm:p-7"
     >
       <div>
         <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#777A73]">
@@ -143,7 +153,7 @@ function SecondaryProjectRow({ project }: { project: ProjectItem }) {
           <span>{project.categories[0].toUpperCase()}</span>
         </div>
 
-        <h2 className="mt-4 font-display text-[28px] leading-[1.12] tracking-[-0.015em] text-[#171A18]">
+        <h2 className="mt-4 font-display text-[30px] leading-[1.1] tracking-[-0.015em] text-[#171A18] transition-colors group-hover:text-[#3155D9]">
           {project.title}
         </h2>
 
@@ -252,19 +262,26 @@ export function SelectedWorkSection() {
     <section
       id="work"
       ref={sectionRef}
-      className="bg-[#F2F1EB] py-14 sm:py-18 lg:py-22"
+      className="relative overflow-hidden bg-[#F2F1EB] py-16 sm:py-20 lg:py-28"
       aria-labelledby="selected-work-heading"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <span
+        aria-hidden="true"
+        className="ghost-outline pointer-events-none absolute -top-6 right-2 hidden select-none font-display text-[13rem] italic leading-none lg:block"
+      >
+        work
+      </span>
+      <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         {/* Page header */}
-        <div className="grid grid-cols-1 gap-6 pb-8 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 gap-6 pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <p className="font-mono text-[11px] tracking-[0.12em] text-[#777A73]">
+            <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.12em] text-[#777A73]">
+              <span className="h-px w-8 bg-[#3155D9]" aria-hidden="true" />
               {siteConfig.workSection.eyebrow}
             </p>
             <h1
               id="selected-work-heading"
-              className="mt-3 overflow-hidden pb-1 font-display text-[clamp(2.6rem,4.5vw,4rem)] leading-[1.03] tracking-[-0.02em] text-[#171A18]"
+              className="mt-4 overflow-hidden pb-1 font-display text-[clamp(2.8rem,5.2vw,4.9rem)] leading-[1.02] tracking-[-0.02em] text-[#171A18]"
             >
               <span data-work-line className="block">
                 {siteConfig.workSection.heading}
@@ -292,10 +309,10 @@ export function SelectedWorkSection() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(f.key)}
-                className={`border px-3 py-1.5 font-mono text-[11px] tracking-[0.06em] transition-colors ${
+                className={`border px-3.5 py-2 font-mono text-[11px] tracking-[0.06em] transition-all duration-300 ${
                   active
-                    ? "border-[#171A18] bg-[#171A18] text-[#F2F1EB]"
-                    : "border-[#171A18]/18 bg-transparent text-[#5B5E58] hover:border-[#3155D9] hover:text-[#3155D9]"
+                    ? "border-[#171A18] bg-[#171A18] text-[#F2F1EB] shadow-[0_12px_28px_-12px_rgba(23,26,24,0.6)]"
+                    : "border-[#171A18]/18 bg-transparent text-[#5B5E58] hover:-translate-y-px hover:border-[#3155D9] hover:text-[#3155D9]"
                 }`}
               >
                 {f.label}

@@ -191,19 +191,19 @@ const SLANG_FORMAT_SAMPLES = [
     id: "sample-1",
     input: "No cap, this architecture is lowkey fire.",
     output: "Honestly, this architecture is genuinely impressive.",
-    note: "Illustrative format example — replace with verified model output.",
+    note: "Illustrative example.",
   },
   {
     id: "sample-2",
     input: "Bet, let's lock in and ship before midnight.",
     output: "Agreed, let us focus and deploy before midnight.",
-    note: "Illustrative format example — replace with verified model output.",
+    note: "Illustrative example.",
   },
   {
     id: "sample-3",
     input: "That edge case caught me lacking fr.",
     output: "That edge case caught me unprepared, truly.",
-    note: "Illustrative format example — replace with verified model output.",
+    note: "Illustrative example.",
   },
 ];
 
@@ -426,8 +426,13 @@ function RouteOptimizerDiagram() {
             <g
               key={node.label}
               className="cursor-pointer"
+              tabIndex={0}
+              role="button"
+              aria-label={`${node.label}: ${node.role}`}
               onMouseEnter={() => setHoveredNode(node.label)}
               onMouseLeave={() => setHoveredNode(null)}
+              onFocus={() => setHoveredNode(node.label)}
+              onBlur={() => setHoveredNode(null)}
             >
               <circle
                 cx={node.x}

@@ -78,8 +78,7 @@ export const projects: ProjectItem[] = [
     externalLinks: [
       {
         label: "Project Repository / Demo",
-        href: "https://github.com/YOUR_GITHUB_USERNAME/krishimitra",
-        isPlaceholder: true,
+        href: "https://github.com/Sankar-Prabhahar/krishimitra",
       },
     ],
     specs: [
@@ -192,13 +191,8 @@ export const projects: ProjectItem[] = [
       "Transparent reporting of experimental results and limitations",
     ],
     accentTone: "cobalt",
-    externalLinks: [
-      {
-        label: "Read Paper (NSRI Archive)",
-        href: "https://nsri.example.com/YOUR_PAPER_LINK",
-        isPlaceholder: true,
-      },
-    ],
+    // No public paper URL supplied yet — no external button is rendered.
+    externalLinks: [],
     specs: [
       { label: "Authorship", value: "First author (peer-reviewed)" },
       { label: "Venue", value: "NSRI Archive" },
@@ -261,7 +255,7 @@ export const projects: ProjectItem[] = [
       },
     ],
     disclaimer:
-      "Note: Actual paper figures and the direct NSRI archive URL should be linked in src/config/projects.ts. No synthetic accuracy numbers or clinical claims are presented.",
+      "Independent computational research — not a clinically validated diagnostic tool. No synthetic accuracy numbers or clinical claims are presented.",
   },
   {
     slug: "genz-translator",
@@ -289,8 +283,7 @@ export const projects: ProjectItem[] = [
       },
       {
         label: "Live Demo / Space",
-        href: "https://huggingface.co/spaces/YOUR_HF_USERNAME/genz-translator",
-        isPlaceholder: true,
+        href: "https://huggingface.co/spaces/Sankar-2910/genz-translator",
       },
     ],
     specs: [
@@ -337,7 +330,7 @@ export const projects: ProjectItem[] = [
       },
     ],
     disclaimer:
-      "Note: Interactive examples shown in the tool panel are illustrative input/output pairs for format demonstration; replace with owner-verified model outputs and the live Hugging Face URL.",
+      "Interactive examples shown in the tool panel are illustrative input/output pairs demonstrating the translation format.",
   },
   {
     slug: "divya-dristi",
@@ -356,13 +349,8 @@ export const projects: ProjectItem[] = [
       "Provided both prototypes free of charge to blind residents at an old-age home",
     ],
     accentTone: "cobalt",
-    externalLinks: [
-      {
-        label: "Project Documentation",
-        href: "https://github.com/YOUR_GITHUB_USERNAME/divya-dristi",
-        isPlaceholder: true,
-      },
-    ],
+    // No public repository supplied yet — no external button is rendered.
+    externalLinks: [],
     specs: [
       { label: "Form factor", value: "Wearable eyewear + earpiece" },
       { label: "Prototypes built", value: "2 physical units" },
@@ -432,13 +420,8 @@ export const projects: ProjectItem[] = [
       "Tested across 10 destinations in Silvassa",
     ],
     accentTone: "ink",
-    externalLinks: [
-      {
-        label: "Source Code",
-        href: "https://github.com/YOUR_GITHUB_USERNAME/route-optimizer",
-        isPlaceholder: true,
-      },
-    ],
+    // No public repository supplied yet — no external button is rendered.
+    externalLinks: [],
     specs: [
       { label: "Core algorithm", value: "ML-assisted Dijkstra shortest path" },
       { label: "Test region", value: "10 destinations in Silvassa" },
@@ -497,8 +480,7 @@ export const projects: ProjectItem[] = [
     externalLinks: [
       {
         label: "Open-Source Repository",
-        href: "https://github.com/YOUR_GITHUB_USERNAME/ecoclean",
-        isPlaceholder: true,
+        href: "https://github.com/Sankar-Prabhahar/ecoclean",
       },
     ],
     specs: [

@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sankar Narayanan — Portfolio
 
-## Getting Started
+Personal portfolio and research journal of **Sankar Narayanan**, a student
+researcher working across AI, computational physics, robotics, and practical
+engineering.
 
-First, run the development server:
+Live sections: Home (interactive Three.js flow-field), Selected Work (6 case
+studies), Research & Experience, About, Contact, and a printable CV (`/cv`).
+
+## Stack
+
+- Next.js 16 (App Router, Turbopack) · React 19 · TypeScript
+- Tailwind CSS v4
+- Three.js (custom GLSL flow-field on the home page), GSAP + ScrollTrigger,
+  Lenis smooth scrolling, Lucide icons
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Verify before deploying
 
-You can start editing the page by modifying `src/app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm audit
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif), [Manrope](https://fonts.google.com/specimen/Manrope), and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) via Google Fonts.
+## Environment
 
-## Learn More
+| Variable               | Purpose                                                                 |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL used for `sitemap.xml`, `robots.txt`, and Open Graph metadata. Optional on Vercel (the platform's `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` are used automatically). See `.env.example`. |
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy (Vercel)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push to GitHub and import the repository at
+   [vercel.com/new](https://vercel.com/new) — framework defaults
+   (Next.js, build `npm run build`) are correct, no extra config needed.
+2. If you use a custom domain, set `NEXT_PUBLIC_SITE_URL` to that domain in
+   the project's Environment Variables and redeploy.
+3. The root route, `/work`, all six `/work/[slug]` case studies, `/research`,
+   `/about`, `/contact`, and `/cv` are statically generated.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Editing content
 
-## Deploy on Vercel
+All copy and links live in two files — no component edits needed:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `src/config/site.ts` — nav, hero, metrics, experience, about, contact links
+- `src/config/projects.ts` — the six projects, specs, case-study text, links
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Links marked `isPlaceholder: true` (or containing `YOUR_` / `example.com`)
+are never rendered, so work-in-progress links can't ship as dead links.
+
+### Project media / asset slots
+
+Each project defines asset slots with an `expectedPath` under `public/images/`.
+To publish a real screenshot/photo: drop the file at that path and set
+`isAvailable: true` on the slot in `src/config/projects.ts`. Until then a
+labelled placeholder frame is shown by design.
+
+## License
+
+All rights reserved © Sankar Narayanan.

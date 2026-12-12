@@ -29,6 +29,16 @@ export interface SocialLink {
   isPlaceholder?: boolean;
 }
 
+function resolveSiteUrl(): string {
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (fromEnv) return fromEnv.replace(/\/+$/, "");
+  const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (productionHost) return `https://${productionHost.replace(/\/+$/, "")}`;
+  const deploymentHost = process.env.VERCEL_URL?.trim();
+  if (deploymentHost) return `https://${deploymentHost.replace(/\/+$/, "")}`;
+  return "http://localhost:3000";
+}
+
 export const siteConfig = {
   name: "Sankar Narayanan",
   wordmark: "SANKAR",
@@ -37,7 +47,7 @@ export const siteConfig = {
   title: "Sankar Narayanan — AI, Computational Physics & Robotics",
   description:
     "Personal portfolio and research journal of Sankar Narayanan, a student researcher and builder working across artificial intelligence, computational physics, robotics, and practical engineering.",
-  url: "https://sankarnarayanan.example.com", // Update with deployed domain
+  url: resolveSiteUrl(),
   navigation: [
     { label: "Work", href: "/work" },
     { label: "Research", href: "/research" },
@@ -46,8 +56,7 @@ export const siteConfig = {
   ] as NavItem[],
   cvLink: {
     label: "CV",
-    href: "/cv", // Replace with static PDF path (e.g. /cv/sankar-narayanan-cv.pdf) when uploaded
-    isPlaceholder: true,
+    href: "/cv",
   },
   hero: {
     eyebrow: "STUDENT RESEARCHER · BUILDER · INDIA",
@@ -205,10 +214,9 @@ export const siteConfig = {
       {
         id: "github",
         label: "GitHub",
-        href: "https://github.com/YOUR_GITHUB_USERNAME",
-        handle: "github.com/YOUR_GITHUB_USERNAME",
+        href: "https://github.com/Sankar-Prabhahar",
+        handle: "github.com/Sankar-Prabhahar",
         isExternal: true,
-        isPlaceholder: true,
       },
       {
         id: "huggingface",
@@ -220,26 +228,18 @@ export const siteConfig = {
       {
         id: "linkedin",
         label: "LinkedIn",
-        href: "https://linkedin.com/in/YOUR_LINKEDIN_HANDLE",
-        handle: "linkedin.com/in/YOUR_LINKEDIN_HANDLE",
+        href: "https://www.linkedin.com/in/sankara-narayanan-907764404",
+        handle: "linkedin.com/in/sankara-narayanan-907764404",
         isExternal: true,
-        isPlaceholder: true,
       },
-      {
-        id: "email",
-        label: "Email",
-        href: "mailto:hello@sankarnarayanan.example.com",
-        handle: "hello@sankarnarayanan.example.com",
-        isExternal: false,
-        isPlaceholder: true,
-      },
+      // Add an { id: "email", href: "mailto:…", handle: "…" } entry here
+      // with a real address to show the email row + copy-address box.
       {
         id: "cv",
         label: "Curriculum Vitae",
         href: "/cv",
         handle: "Printable CV · /cv",
         isExternal: false,
-        isPlaceholder: true,
       },
     ] as SocialLink[],
   },

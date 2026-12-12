@@ -11,7 +11,7 @@ export interface UniverseState {
 }
 
 interface FieldUniverseCanvasProps {
-  stateRef: React.MutableRefObject<UniverseState>;
+  stateRef: React.RefObject<UniverseState>;
   onModeChange?: (mode: UniverseState["fieldMode"]) => void;
   activeMode: UniverseState["fieldMode"];
 }

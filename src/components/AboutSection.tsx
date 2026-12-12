@@ -147,19 +147,9 @@ export function AboutSection() {
                     <div
                       key={interest.code}
                       data-about-row
-                      role="button"
-                      tabIndex={0}
-                      aria-pressed={isActive}
                       onMouseEnter={() => setSelectedCode(interest.code)}
-                      onFocus={() => setSelectedCode(interest.code)}
                       onClick={() => setSelectedCode(interest.code)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          setSelectedCode(interest.code);
-                        }
-                      }}
-                      className={`grid cursor-pointer grid-cols-1 gap-1 px-2 py-4 transition-colors sm:grid-cols-12 sm:items-baseline sm:gap-4 ${
+                      className={`grid grid-cols-1 gap-1 px-2 py-4 transition-colors sm:grid-cols-12 sm:items-baseline sm:gap-4 ${
                         isActive ? "bg-[#F2F1EB]" : ""
                       }`}
                     >

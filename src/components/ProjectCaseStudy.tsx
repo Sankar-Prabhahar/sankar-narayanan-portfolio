@@ -10,8 +10,17 @@ import { ProjectMedia } from "@/components/ProjectMedia";
 
 gsap.registerPlugin(ScrollTrigger);
 
+function isRenderableExternalLink(link: ProjectItem["externalLinks"][number]) {
+  return (
+    !link.isPlaceholder &&
+    !link.href.includes("YOUR_") &&
+    !link.href.includes("example.com")
+  );
+}
+
 export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
   const { prev, next } = getAdjacentProjects(project.slug);
+  const externalLinks = project.externalLinks.filter(isRenderableExternalLink);
   const articleRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -122,9 +131,9 @@ export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
                 {project.summary}
               </p>
 
-              {project.externalLinks.length > 0 && (
+              {externalLinks.length > 0 && (
                 <div data-cs-fade className="mt-8 flex flex-wrap gap-3">
-                  {project.externalLinks.map((link) => (
+                  {externalLinks.map((link) => (
                     <a
                       key={link.label}
                       href={link.href}

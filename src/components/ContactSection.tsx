@@ -19,7 +19,14 @@ export function ContactSection() {
     };
   }, []);
 
-  const emailLink = siteConfig.contactSection.links.find((l) => l.id === "email");
+  // Never render placeholder/dead links, even if one is re-added to config.
+  const visibleLinks = siteConfig.contactSection.links.filter(
+    (l) =>
+      !l.isPlaceholder &&
+      !l.href.includes("YOUR_") &&
+      !l.href.includes("example.com")
+  );
+  const emailLink = visibleLinks.find((l) => l.id === "email");
   const emailAddress = emailLink?.handle ?? "";
 
   useEffect(() => {
@@ -142,7 +149,7 @@ export function ContactSection() {
 
           <div className="lg:col-span-6">
             <div className="border-t border-hairline">
-              {siteConfig.contactSection.links.map((link) => {
+              {visibleLinks.map((link) => {
                 const isInternal = !link.isExternal && link.href.startsWith("/");
                 const content = (
                   <>
@@ -207,13 +214,6 @@ export function ContactSection() {
               })}
             </div>
 
-            <p
-              data-contact-fade
-              className="mt-4 font-mono text-[11px] text-[#777A73]"
-            >
-              Links and email are editable in{" "}
-              <code className="text-[#171A18]">src/config/site.ts</code>.
-            </p>
           </div>
         </div>
       </div>

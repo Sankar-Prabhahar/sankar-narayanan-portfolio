@@ -50,6 +50,10 @@ export interface ProjectItem {
     href: string;
     isPlaceholder?: boolean;
   }[];
+  video?: {
+    youtubeId: string;
+    title: string;
+  };
   specs: SpecRow[];
   assets: AssetSlot[];
   caseStudySections: CaseStudySection[];
@@ -96,11 +100,12 @@ export const projects: ProjectItem[] = [
         id: "km-app-multilingual",
         label: "ASSET SLOT 01A · MOBILE APPLICATION SCREENSHOT",
         kind: "screenshot",
-        expectedPath: "/images/projects/krishimitra/app-multilingual.png",
+        expectedPath: "/images/projects/krishimitra/app-multilingual.jpg",
         caption:
-          "Multilingual mobile interface designed for small-scale farmers (replace with actual app screenshot).",
-        aspectRatio: "4 / 5",
-        alt: "KrishiMitra multilingual mobile application screen",
+          "KrishiMitra mobile application — farm conditions, crop tracking, market prices and smart mandi intelligence.",
+        aspectRatio: "899 / 1599",
+        alt: "KrishiMitra mobile application screens showing farm size, temperature, crop tracking stages and market price intelligence",
+        isAvailable: true,
       },
       {
         id: "km-field-photo",
@@ -209,23 +214,25 @@ export const projects: ProjectItem[] = [
     assets: [
       {
         id: "pinn-comparison-figure",
-        label: "ASSET SLOT 02A · RESEARCH FIGURE (MODEL VS. OBSERVED DATA)",
+        label: "ASSET SLOT 02A · RESEARCH FIGURE (MODEL VS. ANALYTICAL)",
         kind: "figure",
-        expectedPath: "/images/projects/pinn-research/model-comparison.png",
+        expectedPath: "/images/projects/pinn-research/model-comparison.jpg",
         caption:
-          "Published figure comparing physical model, PINN predictions, and observed data (replace with actual paper figure).",
-        aspectRatio: "16 / 9",
-        alt: "Comparison figure of physics-informed model predictions and observed data",
+          "Axial velocity profile at mid-channel (z = L/2) comparing the analytical Poiseuille solution with PINN (hard-BC) predictions.",
+        aspectRatio: "417 / 327",
+        alt: "Plot of axial velocity versus radial position comparing analytical Poiseuille solution with PINN predictions",
+        isAvailable: true,
       },
       {
-        id: "pinn-architecture-diagram",
-        label: "ASSET SLOT 02B · PUBLISHED ARCHITECTURE DIAGRAM",
-        kind: "diagram",
-        expectedPath: "/images/projects/pinn-research/architecture-figure.png",
+        id: "pinn-flow-field-figure",
+        label: "ASSET SLOT 02B · STENOSIS FLOW FIELD FIGURE",
+        kind: "figure",
+        expectedPath: "/images/projects/pinn-research/stenosis-flow-field.jpg",
         caption:
-          "Network and physics-residual architecture diagram from the NSRI manuscript (replace with actual paper figure).",
-        aspectRatio: "16 / 9",
-        alt: "Physics-informed neural network architecture diagram",
+          "Flow-field contour through the stenosed channel — velocity magnitude peaks at the constriction throat.",
+        aspectRatio: "417 / 124",
+        alt: "Colour contour of velocity magnitude through a narrowed channel, peaking red and yellow at the stenosis throat",
+        isAvailable: true,
       },
     ],
     caseStudySections: [
@@ -299,18 +306,7 @@ export const projects: ProjectItem[] = [
       { label: "Portfolio total", value: "15K+ across open-source models" },
       { label: "Availability", value: "Open-source · HF inference provider (subject to listing)" },
     ],
-    assets: [
-      {
-        id: "gz-interface-screenshot",
-        label: "ASSET SLOT 03A · MODEL INTERFACE SCREENSHOT",
-        kind: "screenshot",
-        expectedPath: "/images/projects/genz-translator/hf-interface.png",
-        caption:
-          "Actual Hugging Face model card or Space interface screenshot (replace with real screenshot).",
-        aspectRatio: "16 / 10",
-        alt: "GenZ Translator Hugging Face interface screenshot",
-      },
-    ],
+    assets: [],
     caseStudySections: [
       {
         number: "01",
@@ -436,18 +432,7 @@ export const projects: ProjectItem[] = [
       { label: "Reported time delta", value: "~13% faster vs. usual routes" },
       { label: "Fuel observation", value: "Lower fuel use in tested comparisons" },
     ],
-    assets: [
-      {
-        id: "ro-map-capture",
-        label: "ASSET SLOT 05A · SILVASSA ROUTE COMPARISON CAPTURE",
-        kind: "screenshot",
-        expectedPath: "/images/projects/route-optimizer/route-comparison.png",
-        caption:
-          "Actual anonymized route comparison map across the 10 tested Silvassa destinations.",
-        aspectRatio: "16 / 10",
-        alt: "Anonymized route comparison across Silvassa destinations",
-      },
-    ],
+    assets: [],
     caseStudySections: [
       {
         number: "01",
@@ -492,6 +477,10 @@ export const projects: ProjectItem[] = [
         href: "https://github.com/Sankar-Prabhahar/ecoclean",
       },
     ],
+    video: {
+      youtubeId: "o4pd_8AeSvw",
+      title: "Project EcoClean — showcase",
+    },
     specs: [
       { label: "Duration", value: "6-month school deployment" },
       { label: "Students engaged", value: "250+" },
@@ -503,13 +492,14 @@ export const projects: ProjectItem[] = [
     assets: [
       {
         id: "ec-app-screens",
-        label: "ASSET SLOT 06A · ECOCLEAN APPLICATION SCREENSHOTS",
+        label: "ASSET SLOT 06A · ECOCLEAN APPLICATION SCREENSHOT",
         kind: "screenshot",
-        expectedPath: "/images/projects/ecoclean/app-screens.png",
+        expectedPath: "/images/projects/ecoclean/app-screens.jpg",
         caption:
-          "Actual EcoClean application screenshots showing XP tracking and reward cycle.",
-        aspectRatio: "16 / 10",
-        alt: "EcoClean application interface screenshot",
+          "EcoClean dashboard — active quests, XP and city-rank tracking, and dispose/report actions.",
+        aspectRatio: "1600 / 921",
+        alt: "EcoClean dashboard showing active quests, XP progress, city rank and dispose and report actions",
+        isAvailable: true,
       },
     ],
     caseStudySections: [
@@ -562,18 +552,7 @@ export const projects: ProjectItem[] = [
       { label: "Kernels", value: "Q6_K matrix–vector · AVX2 paths" },
       { label: "Routing", value: "Top-k Mixture-of-Experts" },
     ],
-    assets: [
-      {
-        id: "qc-runtime-capture",
-        label: "ASSET SLOT 07A · RUNTIME CAPTURE",
-        kind: "screenshot",
-        expectedPath: "/images/projects/qwen-in-c/runtime-terminal.png",
-        caption:
-          "Terminal capture of the Qwen-in-C inference runtime (owner-supplied asset).",
-        aspectRatio: "16 / 10",
-        alt: "Qwen-in-C transformer inference runtime running in a terminal",
-      },
-    ],
+    assets: [],
     caseStudySections: [
       {
         number: "01",
@@ -638,11 +617,12 @@ export const projects: ProjectItem[] = [
         id: "pl-interface-capture",
         label: "ASSET SLOT 08A · INTERFACE CAPTURE",
         kind: "screenshot",
-        expectedPath: "/images/projects/physlab/interface.png",
+        expectedPath: "/images/projects/physlab/interface.jpg",
         caption:
-          "PhysLab interface during an interactive mechanics experiment (owner-supplied asset).",
-        aspectRatio: "16 / 10",
-        alt: "PhysLab virtual physics laboratory interface",
+          "PhysLab results view — pendulum experiment accuracy, measured vs. theoretical period comparison graph, and deviation analysis.",
+        aspectRatio: "1128 / 1596",
+        alt: "PhysLab interface showing a pendulum experiment with measured and theoretical period comparison graph",
+        isAvailable: true,
       },
     ],
     caseStudySections: [

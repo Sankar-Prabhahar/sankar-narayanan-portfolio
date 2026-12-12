@@ -198,6 +198,25 @@ export function ProjectCaseStudy({ project }: { project: ProjectItem }) {
 
           <ProjectMedia project={project} mode="case-study" />
 
+          {project.video && (
+            <figure className="mt-8">
+              <div className="relative aspect-video w-full overflow-hidden border border-[#171A18]/18 bg-[#111918]">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${project.video.youtubeId}?rel=0`}
+                  title={project.video.title}
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  className="absolute inset-0 h-full w-full"
+                />
+              </div>
+              <figcaption className="mt-2.5 text-[12px] leading-relaxed text-[#777A73]">
+                {project.video.title} — EcoClean showcase video.
+              </figcaption>
+            </figure>
+          )}
+
           {project.disclaimer && (
             <p className="mt-6 border-l-2 border-[#D96C4C] pl-3.5 font-mono text-[11px] leading-relaxed text-[#5B5E58]">
               {project.disclaimer}

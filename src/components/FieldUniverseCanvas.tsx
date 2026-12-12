@@ -643,9 +643,14 @@ export function FieldUniverseCanvas({
     const hitPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
     const hitPoint = new THREE.Vector3();
 
+    // Cached viewport: reading innerWidth/innerHeight every pointer move
+    // and every animation frame forces layout work on the hot path.
+    let vw = window.innerWidth;
+    let vh = Math.max(1, window.innerHeight);
+
     const onPointerMove = (e: PointerEvent) => {
-      const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
-      const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+      const nx = (e.clientX / Math.max(1, vw)) * 2 - 1;
+      const ny = (e.clientY / Math.max(1, vh)) * 2 - 1;
       pointerOffset.x = nx * 0.42;
       pointerOffset.y = -ny * 0.26;
 
@@ -704,7 +709,7 @@ export function FieldUniverseCanvas({
         (1.0 - THREE.MathUtils.smoothstep(dampedProgress, 0.48, 0.62));
       dampedDarkMix = THREE.MathUtils.damp(dampedDarkMix, targetDark, 5.0, dt);
 
-      const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      const aspect = vw / vh;
       const portraitZoomOut =
         aspect < 1 ? THREE.MathUtils.clamp(1.05 / aspect, 1.12, 1.95) : 1.0;
 
@@ -808,10 +813,14 @@ export function FieldUniverseCanvas({
         mMat.color.copy(idx === 2 ? colorTerracotta : colorCobalt);
       });
 
-      // Live HUD telemetry update — chapter from the section actually in view
+      // Live HUD telemetry update — chapter from the section actually in view.
+      // Throttled: getBoundingClientRect() every frame is forced layout on
+      // the render hot path. ~10Hz is indistinguishable for a text readout,
+      // and unchanged strings never touch the DOM.
       if (hudChapterRef.current && hudTelemetryRef.current) {
         hudFrame += 1;
-        if (!hudChapters || hudFrame % 30 === 0) {
+        if (hudFrame % 6 === 0) {
+        if (!hudChapters || hudFrame % 90 === 0) {
           const lookup: Array<[string, string]> = [
             ["01 · FIELD", '[aria-labelledby="hero-heading"]'],
             ["02 · EQUATION", '[aria-labelledby="chapter-equation-heading"]'],
@@ -826,17 +835,23 @@ export function FieldUniverseCanvas({
             .filter((c): c is { label: string; el: Element } => c !== null);
         }
         let ch = "01 · FIELD";
-        const midY = window.innerHeight * 0.45;
+        const midY = vh * 0.45;
         for (const chapter of hudChapters) {
           if (chapter.el.getBoundingClientRect().top <= midY) ch = chapter.label;
         }
-        hudChapterRef.current.textContent = ch;
+        if (hudChapterRef.current.textContent !== ch) {
+          hudChapterRef.current.textContent = ch;
+        }
 
         const hwHere = channelHalfWidth(probe.active ? probe.x : 0, elapsed);
         const relVel = 1.78 / Math.max(0.7, hwHere);
-        hudTelemetryRef.current.textContent = probe.active
+        const telemetry = probe.active
           ? `PROBE (${probe.x.toFixed(1)}, ${probe.y.toFixed(1)}) · |u|/u₀=${relVel.toFixed(2)}`
           : `δ=${hwHere.toFixed(2)} · |u|/u₀=${relVel.toFixed(2)}`;
+        if (hudTelemetryRef.current.textContent !== telemetry) {
+          hudTelemetryRef.current.textContent = telemetry;
+        }
+        }
       }
 
       renderer.render(scene, camera);
@@ -855,16 +870,20 @@ export function FieldUniverseCanvas({
     };
     document.addEventListener("visibilitychange", onVisibilityChange);
 
+    let resizeRaf = 0;
     const onResize = () => {
-      hudChapters = null;
-      const w = window.innerWidth;
-      const h = Math.max(1, window.innerHeight);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      const nextDpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1.5 : 2);
-      renderer.setPixelRatio(nextDpr);
-      particleUniforms.uPixelRatio.value = nextDpr;
-      renderer.setSize(w, h);
+      cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        hudChapters = null;
+        vw = window.innerWidth;
+        vh = Math.max(1, window.innerHeight);
+        camera.aspect = vw / vh;
+        camera.updateProjectionMatrix();
+        const nextDpr = Math.min(window.devicePixelRatio || 1, vw < 768 ? 1.5 : 2);
+        renderer.setPixelRatio(nextDpr);
+        particleUniforms.uPixelRatio.value = nextDpr;
+        renderer.setSize(vw, vh);
+      });
     };
     window.addEventListener("resize", onResize);
 
@@ -902,6 +921,7 @@ export function FieldUniverseCanvas({
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      cancelAnimationFrame(resizeRaf);
       if (footerObserver) footerObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("resize", onResize);

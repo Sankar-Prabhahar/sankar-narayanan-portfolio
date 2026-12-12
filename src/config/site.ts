@@ -40,13 +40,13 @@ function resolveSiteUrl(): string {
 }
 
 export const siteConfig = {
-  name: "Sankar Narayanan",
-  wordmark: "SANKAR",
+  name: "Sankara Narayanan",
+  wordmark: "SANKARA",
   location: "Silvassa, India",
   roleTag: "STUDENT RESEARCHER · BUILDER · INDIA",
-  title: "Sankar Narayanan — AI, Computational Physics & Robotics",
+  title: "Sankara Narayanan — AI, Computational Physics & Robotics",
   description:
-    "Personal portfolio and research journal of Sankar Narayanan, a student researcher and builder working across artificial intelligence, computational physics, robotics, and practical engineering.",
+    "Personal portfolio and research journal of Sankara Narayanan, a student researcher and builder working across artificial intelligence, computational physics, robotics, and practical engineering.",
   url: resolveSiteUrl(),
   navigation: [
     { label: "Work", href: "/work" },
@@ -63,7 +63,7 @@ export const siteConfig = {
     headlineLine1: "I build systems that have",
     headlineLine2: "to work beyond the screen.",
     supporting:
-      "I'm Sankar Narayanan, a student researcher working across AI, computational physics and robotics. I like taking ideas out of equations and experiments and turning them into systems that solve actual problems.",
+      "I'm Sankara Narayanan, a student researcher working across AI, computational physics and robotics. I like taking ideas out of equations and experiments and turning them into systems that solve actual problems.",
     primaryCta: {
       label: "Explore selected work",
       href: "/work",

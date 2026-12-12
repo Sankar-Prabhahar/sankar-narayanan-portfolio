@@ -57,7 +57,7 @@ export function Navigation() {
         <Link
           href="/"
           className="group inline-flex items-baseline gap-2.5 text-[#171A18] transition-opacity hover:opacity-80"
-          aria-label="Sankar Narayanan — Home"
+          aria-label="Sankara Narayanan — Home"
         >
           <span className="font-mono text-[13px] font-medium tracking-[0.2em]">
             {siteConfig.wordmark}

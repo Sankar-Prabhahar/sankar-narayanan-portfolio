@@ -6,9 +6,16 @@ import { projects } from "@/config/projects";
 import { PrintCvButton } from "@/components/PrintCvButton";
 
 export const metadata: Metadata = {
-  title: `Curriculum Vitae — ${siteConfig.name}`,
+  title: "Curriculum Vitae",
   description:
-    "Curriculum Vitae of Sankar Narayanan — AI, computational physics, robotics, and practical engineering.",
+    "Curriculum Vitae of Sankara Narayanan — AI, computational physics, robotics, and practical engineering.",
+  alternates: { canonical: "/cv" },
+  openGraph: {
+    title: `Curriculum Vitae — ${siteConfig.name}`,
+    description:
+      "Curriculum Vitae of Sankara Narayanan — AI, computational physics, robotics, and practical engineering.",
+    url: "/cv",
+  },
 };
 
 export default function CvPage() {
@@ -25,7 +32,7 @@ export default function CvPage() {
           </Link>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="/cv/sankar-narayanan-resume.pdf"
+              href="/cv/sankara-narayanan-resume.pdf"
               download="Sankara_Narayanan_Resume.pdf"
               data-cursor="PDF"
               className="inline-flex items-center gap-2 border border-[#171A18]/25 bg-transparent px-4 py-2 font-mono text-[11px] tracking-[0.08em] text-[#171A18] transition-colors hover:border-[#3155D9] hover:text-[#3155D9]"

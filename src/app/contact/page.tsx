@@ -3,9 +3,16 @@ import { siteConfig } from "@/config/site";
 import { ContactSection } from "@/components/ContactSection";
 
 export const metadata: Metadata = {
-  title: `Contact — ${siteConfig.name}`,
+  title: "Contact",
   description:
-    "Connect with Sankar Narayanan for research, thoughtful engineering, and projects connecting computation to the physical world.",
+    "Connect with Sankara Narayanan for research, thoughtful engineering, and projects connecting computation to the physical world.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: `Contact — ${siteConfig.name}`,
+    description:
+      "Connect with Sankara Narayanan for research, thoughtful engineering, and projects connecting computation to the physical world.",
+    url: "/contact",
+  },
 };
 
 export default function ContactPage() {

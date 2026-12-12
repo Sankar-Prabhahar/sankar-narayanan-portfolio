@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 
-export const alt = "Sankar Narayanan — AI, Computational Physics & Robotics";
+export const alt = "Sankara Narayanan — AI, Computational Physics & Robotics";
 export const size = {
   width: 1200,
   height: 630,
@@ -57,7 +57,7 @@ export default function OpenGraphImage() {
             </span>
           </div>
           <div style={{ fontSize: 24, color: "#5B5E58", maxWidth: "780px" }}>
-            Sankar Narayanan — AI, Computational Physics, Robotics &amp; Practical Engineering
+            Sankara Narayanan — AI, Computational Physics, Robotics &amp; Practical Engineering
           </div>
         </div>
 

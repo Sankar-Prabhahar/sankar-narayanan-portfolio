@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Page Not Found — ${siteConfig.name}`,
+  title: "Page Not Found",
   description: "The page you are looking for does not exist.",
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {

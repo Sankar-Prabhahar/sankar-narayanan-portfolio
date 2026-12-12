@@ -685,10 +685,17 @@ export function ProjectMedia({ project, mode = "summary" }: ProjectMediaProps) {
   if (mode === "summary") {
     const summaryAsset =
       project.assets.find((a) => a.isAvailable) ?? project.assets[0];
+    // Match the slot the asset actually renders in, so browsers don't
+    // download a 100vw image into a one-third-width card.
+    const summarySizes = isCompact
+      ? "(max-width: 1023px) 100vw, 33vw"
+      : "(max-width: 1023px) 100vw, 58vw";
     return (
       <div className="space-y-4">
         {renderDiagram(isCompact)}
-        {summaryAsset && <AssetSlotFrame asset={summaryAsset} />}
+        {summaryAsset && (
+          <AssetSlotFrame asset={summaryAsset} sizes={summarySizes} />
+        )}
       </div>
     );
   }
@@ -702,7 +709,16 @@ export function ProjectMedia({ project, mode = "summary" }: ProjectMediaProps) {
         }`}
       >
         {project.assets.map((asset, idx) => (
-          <AssetSlotFrame key={asset.id} asset={asset} priority={idx === 0} />
+          <AssetSlotFrame
+            key={asset.id}
+            asset={asset}
+            priority={idx === 0}
+            sizes={
+              project.assets.length > 1
+                ? "(max-width: 767px) 100vw, 50vw"
+                : "100vw"
+            }
+          />
         ))}
       </div>
     </div>

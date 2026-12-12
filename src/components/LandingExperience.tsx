@@ -5,14 +5,31 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, ArrowRight, ArrowDown } from "lucide-react";
+import dynamic from "next/dynamic";
 import { siteConfig } from "@/config/site";
 import { projects } from "@/config/projects";
-import {
-  FieldUniverseCanvas,
-  UniverseState,
-} from "@/components/FieldUniverseCanvas";
+import type { UniverseState } from "@/components/FieldUniverseCanvas";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Three.js (~580KB chunk) must not block the hero text paint / hydration.
+// Load it client-only after first paint, over the same blueprint-grid
+// backdrop the canvas itself falls back to under reduced motion.
+const FieldUniverseCanvas = dynamic(
+  () =>
+    import("@/components/FieldUniverseCanvas").then((m) => m.FieldUniverseCanvas),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#F2F1EB]"
+      >
+        <div className="bg-instrument-grid h-full w-full opacity-55" />
+      </div>
+    ),
+  }
+);
 
 export function LandingExperience() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -337,7 +354,7 @@ export function LandingExperience() {
 
         {/* Disciplines marquee — editorial ticker between hero and metrics */}
         <div
-          className="home-marquee relative overflow-hidden border-b border-hairline bg-[#F2F1EB]/72 py-4 backdrop-blur-[2px]"
+          className="home-marquee relative overflow-hidden border-b border-hairline bg-[#F2F1EB]/72 py-4"
           aria-label={`Disciplines: ${disciplines.join(", ")}`}
         >
           <div className="home-marquee-track">
@@ -371,7 +388,7 @@ export function LandingExperience() {
         {/* CHAPTER 02: THE EQUATION & FIELD-REPORTED FIGURES (DARK INSTRUMENT) */}
         <section
           aria-labelledby="chapter-equation-heading"
-          className="relative overflow-hidden border-b border-[#F2F1EB]/12 bg-[#111918]/94 py-20 text-[#F2F1EB] backdrop-blur-sm sm:py-28 lg:py-32"
+          className="relative overflow-hidden border-b border-[#F2F1EB]/12 bg-[#111918]/94 py-20 text-[#F2F1EB] sm:py-28 lg:py-32"
         >
           <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
             {/* Governing equation, centred above the chapter heading */}
@@ -456,7 +473,7 @@ export function LandingExperience() {
         {/* CHAPTER 03: SELECTED SYSTEMS LEDGER + LIVE 3D SIGNATURE */}
         <section
           aria-labelledby="home-index-heading"
-          className="border-b border-hairline bg-[#F2F1EB]/64 py-20 backdrop-blur-[1px] sm:py-24 lg:py-24"
+          className="border-b border-hairline bg-[#F2F1EB]/64 py-20 sm:py-24 lg:py-24"
         >
           <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
             <div
@@ -616,7 +633,7 @@ export function LandingExperience() {
         <section
           id="home-portals"
           aria-labelledby="home-portals-heading"
-          className="bg-[#F2F1EB]/88 py-20 backdrop-blur-[1px] sm:py-24 lg:py-28"
+          className="bg-[#F2F1EB]/88 py-20 sm:py-24 lg:py-28"
         >
           <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
             <div

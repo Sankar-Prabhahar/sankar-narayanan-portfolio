@@ -20,17 +20,25 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: `Case Study Not Found — ${siteConfig.name}`,
+      title: "Case Study Not Found",
+      robots: { index: false, follow: true },
     };
   }
 
   return {
-    title: `${project.title} — ${siteConfig.name}`,
+    title: project.title,
     description: project.summary,
+    alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       title: `${project.title} — ${siteConfig.name}`,
       description: project.summary,
+      url: `/work/${project.slug}`,
       type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — ${siteConfig.name}`,
+      description: project.summary,
     },
   };
 }

@@ -4,13 +4,16 @@ import { AssetSlot } from "@/config/projects";
 interface AssetSlotFrameProps {
   asset: AssetSlot;
   className?: string;
+  /** Above-the-fold media only: preload + high fetch priority (Next 16 replaces `priority`). */
   priority?: boolean;
+  sizes?: string;
 }
 
 export function AssetSlotFrame({
   asset,
   className = "",
   priority = false,
+  sizes = "(max-width: 768px) 100vw, 50vw",
 }: AssetSlotFrameProps) {
   return (
     <figure className={`flex flex-col ${className}`}>
@@ -23,8 +26,11 @@ export function AssetSlotFrame({
             src={asset.expectedPath}
             alt={asset.alt}
             fill
-            priority={priority}
-            sizes="(max-width: 768px) 100vw, 50vw"
+            preload={priority}
+            fetchPriority={priority ? "high" : "auto"}
+            loading={priority ? "eager" : "lazy"}
+            quality={75}
+            sizes={sizes}
             className="object-cover"
           />
         ) : (

@@ -1,12 +1,12 @@
-# Sankar Narayanan — Portfolio
+# Sankara Narayanan — Portfolio
 
-Personal portfolio and research journal of **Sankar Narayanan**, a student
+Personal portfolio and research journal of **Sankara Narayanan**, a student
 researcher working across AI, computational physics, robotics, and practical
 engineering.
 
 Live sections: Home (interactive Three.js flow-field), Selected Work (8 case
 studies), Research & Experience, About, Contact, and a printable CV (`/cv`)
-with a downloadable resume PDF (`/cv/sankar-narayanan-resume.pdf`).
+with a downloadable resume PDF (`/cv/sankara-narayanan-resume.pdf`).
 
 ## Stack
 
@@ -16,6 +16,8 @@ with a downloadable resume PDF (`/cv/sankar-narayanan-resume.pdf`).
   Lenis smooth scrolling, Lucide icons
 
 ## Run locally
+
+Requires Node.js >= 20.9 (see `.nvmrc` / `engines` in `package.json`).
 
 ```bash
 npm install
@@ -29,7 +31,14 @@ npm run lint
 npm run typecheck
 npm run build
 npm audit
+npm run analyze    # bundle composition (next analyze, Turbopack)
 ```
+
+Production behaviour is baked into `next.config.ts`: security headers
+(CSP frame/object restrictions, HSTS, nosniff, Permissions-Policy) on every
+route, week-long caching for `/images/*` and `/cv/*`, AVIF/WebP image
+variants with a 30-day optimizer cache, and compression on. The Three.js
+home scene is lazy-loaded client-only so it never blocks the hero paint.
 
 ## Environment
 
@@ -46,6 +55,10 @@ npm audit
    the project's Environment Variables and redeploy.
 3. The root route, `/work`, all eight `/work/[slug]` case studies, `/research`,
    `/about`, `/contact`, and `/cv` are statically generated.
+
+Any other Node.js host works the same way: `npm ci && npm run build &&
+npm start` (honours `PORT`). No server-side secrets or databases are used,
+so there is nothing else to provision.
 
 ## Editing content
 
@@ -66,4 +79,4 @@ labelled placeholder frame is shown by design.
 
 ## License
 
-All rights reserved © Sankar Narayanan.
+All rights reserved © Sankara Narayanan.
